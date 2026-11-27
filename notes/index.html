@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>AVVNL JEn 60-Day Notes</title>
+<style>
+/* Layout: companion to the mock-test switchboard. Same nameplate header; a 60-tile study board, a reading column for each day's notes, a topic index and full-text search. */
+:root {
+  --bg: #eef1ef;
+  --panel: #fbfcfb;
+  --panel-2: #e3e8e5;
+  --ink: #162024;
+  --ink-2: #47545a;
+  --ink-3: #66727a;
+  --line: #cbd3cf;
+  --accent: #1d5fb8;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbe6f6;
+  --amber: #9a6a00;
+  --amber-soft: #f8ecd0;
+  --red: #b42318;
+  --red-soft: #fae1de;
+  --green: #1d7a3b;
+  --green-soft: #daf0e0;
+  --violet: #6a3fb5;
+  --violet-soft: #ebe3f9;
+  --mark: #fff1b8;
+  --shadow: 0 1px 2px rgba(22, 32, 36, .06), 0 4px 16px rgba(22, 32, 36, .05);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1417; --panel: #172024; --panel-2: #1f2a2f; --ink: #e6ecee; --ink-2: #aab6bc; --ink-3: #8a979e; --line: #2c3a40;
+    --accent: #72a6f2; --accent-ink: #0b1522; --accent-soft: #1a2b43; --amber: #e0b04a; --amber-soft: #3a2f13; --red: #f17a6e; --red-soft: #3f1f1b;
+    --green: #56c47c; --green-soft: #143222; --violet: #b49cf0; --violet-soft: #2c2443; --mark: #4a3d0f; --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1417; --panel: #172024; --panel-2: #1f2a2f; --ink: #e6ecee; --ink-2: #aab6bc; --ink-3: #8a979e; --line: #2c3a40;
+  --accent: #72a6f2; --accent-ink: #0b1522; --accent-soft: #1a2b43; --amber: #e0b04a; --amber-soft: #3a2f13; --red: #f17a6e; --red-soft: #3f1f1b;
+  --green: #56c47c; --green-soft: #143222; --violet: #b49cf0; --violet-soft: #2c2443; --mark: #4a3d0f; --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px 20px; padding-block: 10px; flex-wrap: wrap; }
+.plate { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.plate b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: .02em; }
+.plate .plate-sub { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.phase { display: inline-flex; gap: 3px; align-self: center; }
+.phase i { width: 6px; height: 18px; border-radius: 2px; display: block; }
+.phase i:nth-child(1) { background: #c62828; } .phase i:nth-child(2) { background: #e0a400; } .phase i:nth-child(3) { background: #1d5fb8; }
+nav.tabs { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+nav.tabs button { border: 0; background: none; padding: 7px 12px; border-radius: 6px; color: var(--ink-2); font-weight: 500; }
+nav.tabs button[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
+
+main { padding-block: 22px 60px; }
+.view { display: grid; gap: 22px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.muted { color: var(--ink-2); }
+.small { font-size: .85rem; }
+.btn { border: 1px solid var(--line); background: var(--panel); padding: 8px 15px; border-radius: 8px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.btn:hover { border-color: var(--ink-3); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* Plan */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; }
+.next h2 { font-size: 2.2rem; margin-top: 6px; }
+.next .sub { margin-top: 6px; color: var(--ink-2); }
+.next .row { margin-top: 18px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.stat { background: var(--panel); padding: 14px 16px; }
+.stat b { display: block; font-size: 1.7rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .8rem; color: var(--ink-2); }
+.block-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+.block-h h3 { font-size: 1.35rem; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.tile { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 11px 12px; display: grid; gap: 5px; align-content: start; min-height: 112px; }
+.tile:hover { border-color: var(--accent); }
+.tile.is-done { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.tile .d { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .74rem; color: var(--ink-3); letter-spacing: .06em; }
+.tile .t { font-weight: 600; font-size: .9rem; line-height: 1.3; }
+.tile .r { font-size: .78rem; color: var(--ink-2); line-height: 1.35; }
+.tag { font-family: var(--font-mono); font-size: .66rem; padding: 1px 6px; border-radius: 3px; letter-spacing: .05em; }
+.tag.rev { background: var(--accent-soft); color: var(--accent); }
+.tag.ok { background: var(--green); color: var(--panel); }
+.tag.final { background: var(--violet-soft); color: var(--violet); }
+.tag.soon { background: var(--amber-soft); color: var(--amber); }
+.tile.is-soon { opacity: .62; }
+
+/* Day reader */
+.dayhead { display: grid; gap: 8px; }
+.dayhead h2 { font-size: 2.1rem; }
+.dayhead .sub { color: var(--ink-2); }
+.reader { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 22px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); display: grid; gap: 2px; font-size: .84rem; max-height: calc(100vh - 100px); overflow-y: auto; }
+.toc b { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin: 10px 0 2px; }
+.toc b:first-child { margin-top: 0; }
+.toc a { color: var(--ink-2); text-decoration: none; padding: 3px 8px; border-radius: 4px; line-height: 1.35; }
+.toc a:hover { background: var(--panel-2); color: var(--ink); }
+.notes { display: grid; gap: 18px; min-width: 0; }
+.pyq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.pyq h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.pyq ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+.pyq li { margin: 3px 0; }
+.pyq .asked { border-top: 3px solid var(--red); }
+.pyq .likely { border-top: 3px solid var(--amber); }
+.part { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; display: flex; gap: 10px; align-items: baseline; margin-top: 8px; }
+.part span { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.sec { scroll-margin-top: 90px; }
+.sec h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.sec h3 .subj { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.sec ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+.sec li { line-height: 1.55; }
+.sec li.hy { list-style: none; margin-left: -20px; padding: 2px 8px 2px 20px; background: var(--mark); border-radius: 4px; position: relative; }
+.sec li.hy::before { content: "★"; position: absolute; left: 5px; top: 2px; font-size: .75rem; color: var(--amber); }
+.sec li.trap { list-style: none; margin-left: -20px; padding: 2px 8px 2px 20px; background: var(--red-soft); border-radius: 4px; position: relative; }
+.sec li.trap::before { content: "!"; position: absolute; left: 7px; top: 2px; font-weight: 700; color: var(--red); }
+/* Inline diagrams: SVG drawn with these classes so they follow the theme. */
+.fig { list-style: none; margin: 6px 0 6px -20px; display: grid; gap: 6px; }
+.fig .svgwrap { overflow-x: auto; background: var(--panel-2); border-radius: 8px; padding: 10px; }
+.fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.fig figcaption { font-size: .82rem; color: var(--ink-2); }
+.fig .s { stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fig .sa { stroke: var(--accent); fill: none; stroke-width: 2; }
+.fig .sr { stroke: var(--red); fill: none; stroke-width: 2; }
+.fig .sg { stroke: var(--green); fill: none; stroke-width: 2; }
+.fig .d { stroke-dasharray: 5 4; }
+.fig .fi { fill: var(--ink); stroke: none; }
+.fig .fa { fill: var(--accent); stroke: none; }
+.fig .fr { fill: var(--red); stroke: none; }
+.fig .fg { fill: var(--green); stroke: none; }
+.fig .fp { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+.fig .fs { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.fig text { fill: var(--ink); font: 13px var(--font-mono); }
+.fig text.m { fill: var(--ink-2); font-size: 11px; }
+.fig text.b { font-weight: 600; }
+.fig text.ac { fill: var(--accent); }
+.fig text.rd { fill: var(--red); }
+.sec li.q { list-style: none; margin-left: -20px; padding: 4px 0 4px 26px; position: relative; border-bottom: 1px dashed var(--line); }
+.sec li.q::before { content: "Q"; position: absolute; left: 2px; top: 5px; font: 600 .7rem var(--font-mono); color: var(--accent-ink); background: var(--accent); border-radius: 3px; padding: 0 4px; }
+.ans { border: 1px solid var(--line); background: var(--panel-2); border-radius: 4px; padding: 0 6px; margin-left: 4px; font: inherit; color: var(--ink); }
+.ans span { filter: blur(5px); transition: filter .15s; }
+.ans.show span { filter: none; }
+.ans:not(.show)::after { content: " tap to see"; font-size: .7rem; color: var(--ink-3); }
+code, .f { font-family: var(--font-mono); font-size: .9em; background: var(--panel-2); padding: 0 4px; border-radius: 3px; white-space: normal; }
+.tbl { overflow-x: auto; margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .87rem; }
+th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; background: var(--panel-2); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.dayfoot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.revday { font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); letter-spacing: .06em; }
+
+/* Topics & search */
+.idx { columns: 3 260px; column-gap: 26px; }
+.idx section { break-inside: avoid; margin-bottom: 18px; }
+.idx h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.idx a { display: flex; gap: 8px; text-decoration: none; color: var(--ink-2); font-size: .86rem; padding: 2px 0; line-height: 1.35; }
+.idx a:hover { color: var(--ink); }
+.idx a span { font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); min-width: 30px; }
+.search { display: flex; gap: 10px; flex-wrap: wrap; }
+.search input { flex: 1 1 260px; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); }
+.hits { display: grid; gap: 8px; margin-top: 14px; }
+.hit { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--panel); text-align: left; display: grid; gap: 2px; }
+.hit:hover { border-color: var(--accent); }
+.hit small { font-family: var(--font-mono); font-size: .7rem; color: var(--ink-3); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+.guide ul { margin: 0; padding-left: 20px; }
+.guide li { margin: 5px 0; }
+.guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+
+@media (max-width: 860px) {
+  .hero, .reader, .pyq, .guide { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; max-height: none; display: none; }
+  .next h2, .dayhead h2 { font-size: 1.8rem; }
+}
+@media (max-width: 480px) {
+  .fig svg { max-width: none; min-width: 460px; }
+  .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tile .r { display: none; }
+  .plate .plate-sub { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="plate"><span class="phase" aria-hidden="true"><i></i><i></i><i></i></span><b>AVVNL JEn-I Notes</b><span class="plate-sub">Electrical · 60 days · SSC JE depth</span></div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button data-go="plan" aria-current="page">60-day plan</button>
+      <button data-go="topics">Topics</button>
+      <button data-go="search">Search</button>
+      <button data-go="how">How to use</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-plan">
+    <div class="hero">
+      <div class="panel next" id="next"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel" id="board"></div>
+  </section>
+
+  <section class="view" id="v-day" hidden></section>
+
+  <section class="view" id="v-topics" hidden>
+    <div class="panel">
+      <p class="eyebrow">Every heading in the 60 days</p>
+      <h2 style="margin-top:6px">Topic index</h2>
+      <p class="muted small" style="margin-top:6px">Grouped by subject. The number is the day; click to jump straight to that section.</p>
+      <div class="idx" id="idx" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-search" hidden>
+    <div class="panel">
+      <h2>Search all notes</h2>
+      <p class="muted small" style="margin:6px 0 12px">Type a term like <i>Buchholz</i>, <i>slip</i>, <i>Ferranti</i> or <i>बेणेश्वर</i>. At least 3 letters.</p>
+      <div class="search"><input id="q" type="search" placeholder="Search formulas, facts, topics" autocomplete="off"></div>
+      <div class="hits" id="hits"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-how" hidden>
+    <div class="guide">
+      <div class="panel">
+        <h3>A day in this plan (about 4–5 hours)</h3>
+        <ul>
+          <li><b>Read</b> the technical notes twice: first for understanding, then only the ★ lines.</li>
+          <li><b>Write</b> every formula once in your own notebook. Solve one numerical per formula.</li>
+          <li><b>Read</b> the Part B notes (Rajasthan GK or general sections) and say the ★ facts aloud.</li>
+          <li><b>Test</b> yourself with the paired mock paper in the mock-test series, then revisit lines you got wrong.</li>
+          <li><b>Mark the day done</b>. Revision days (10, 20, 30, 40, 58, 59) collect every ★ line of the earlier block automatically.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Reading the notes</h3>
+        <div class="legend" style="margin-bottom:10px"><span><i style="background:var(--mark)"></i>★ asked before or very likely</span><span><i style="background:var(--red-soft)"></i>! common trap</span></div>
+        <ul>
+          <li><b>Previously asked</b> lists what the 2011 and 2013 papers, 2018 recall and 2025 analysis of the Rajasthan JEn exam, and SSC JE papers, asked on the day's topics.</li>
+          <li><b>Likely next</b> lists what the analysis suggests for 2026.</li>
+          <li>Depth is set at SSC JE level, which is tougher than the AVVNL paper, so a day's notes cover more than the exam needs on purpose.</li>
+          <li>Progress is saved on this device only.</li>
+        </ul>
+      </div>
+      <div class="panel" style="grid-column:1/-1">
+        <h3>Exam at a glance</h3>
+        <p class="muted">140 questions, 200 marks, 2 hours, ¼ negative marking. Part A Technical: 60 questions × 2 marks. Part B: Rajasthan GK 36, India/World GK and everyday science 12, Reasoning 8, Mathematics 8, Hindi 8, English 8 (1 mark each). Cut-off in 2025: UR 122/200.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+'use strict';
+const fontLink = document.createElement('link');
+fontLink.rel = 'stylesheet';
+fontLink.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Devanagari:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
+document.head.appendChild(fontLink);
+
+const MOCK_URL = 'https://claude.ai/artifact/F8mfTX3DENfJVcTjd5aLkh';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Inline markup in notes: **bold**, `formula`.
+const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<i>$1</i>').replace(/`(.+?)`/g, '<code>$1</code>');
+
+/* ---------- Data ---------- */
+let PLAN = null, IDX = null; // from data/index.js, written by build.js
+const DAYS = {};
+window.P = (plan, idx) => { PLAN = plan; IDX = idx; };
+window.N = (n, d) => { DAYS[n] = d; };
+const loadScript = (src) => new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = res; s.onerror = () => rej(new Error('missing ' + src));
+  document.head.appendChild(s);
+});
+const loadDay = (n) => DAYS[n] ? Promise.resolve(DAYS[n]) : loadScript('data/n' + String(n).padStart(2, '0') + '.js').then(() => DAYS[n]);
+const loadAll = () => Promise.all(PLAN.filter((p) => p.ready).map((p) => loadDay(p.n).catch(() => null)));
+
+/* ---------- Storage ---------- */
+const KEY = 'avvnlnotes.v1';
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* storage unavailable */ } };
+
+/* ---------- Routing ---------- */
+const views = ['plan', 'day', 'topics', 'search', 'how'];
+function show(v) {
+  views.forEach((k) => { $('#v-' + k).hidden = k !== v; });
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-current', b.dataset.go === v ? 'page' : 'false'));
+}
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-go]'); if (!b) return;
+  const v = b.dataset.go;
+  if (v === 'plan') renderPlan();
+  if (v === 'topics') renderTopics();
+  show(v); window.scrollTo(0, 0);
+  if (v === 'search') $('#q').focus();
+});
+
+/* ---------- Plan ---------- */
+const BLOCKS = [[1, 10, 'Block 1 · Circuits, fields, materials, measurements'], [11, 20, 'Block 2 · Measurements III and machines'], [21, 30, 'Block 3 · Power systems and switchgear'],
+  [31, 40, 'Block 4 · Protection, control, electronics'], [41, 50, 'Block 5 · Drives, utilization, SSC JE extras, general sections'], [51, 60, 'Block 6 · Drills, one-liners, final revision']];
+const kindTag = (p) => p.rev ? '<span class="tag rev">REVISION</span>' : p.n >= 58 ? '<span class="tag final">FINAL</span>' : '';
+function renderPlan() {
+  const nDone = PLAN.filter((p) => done[p.n]).length, nReady = PLAN.filter((p) => p.ready).length;
+  const nxt = PLAN.find((p) => !done[p.n] && p.ready) || PLAN.find((p) => !done[p.n]) || PLAN[PLAN.length - 1];
+  $('#next').innerHTML = `<p class="eyebrow">${nDone === PLAN.length ? 'All 60 days finished · revise anything' : 'Next to study'}</p>
+    <h2>Day ${nxt.n} · ${esc(nxt.t)}</h2><p class="sub">${esc(nxt.b)}</p>
+    <div class="row"><button class="btn primary" data-day="${nxt.n}">Open Day ${nxt.n} notes</button><a class="btn" href="${MOCK_URL}" target="_blank" rel="noopener">Mock tests ↗</a></div>`;
+  $('#stats').innerHTML = [[nDone + ' / 60', 'days studied'], [nReady + ' / 60', 'days of notes ready'], [IDX.reduce((a, d) => a + d.h.length, 0), 'topic sections'], [IDX.reduce((a, d) => a + d.stars, 0), '★ high-yield points']]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#board').innerHTML = BLOCKS.map(([a, z, h]) => `<div class="block-h"><h3>${h}</h3><span class="muted small">Days ${a}–${z}</span></div>
+    <div class="board">${PLAN.slice(a - 1, z).map((p) => `<button class="tile${done[p.n] ? ' is-done' : ''}${p.ready ? '' : ' is-soon'}" data-day="${p.n}">
+      <span class="d">DAY ${String(p.n).padStart(2, '0')} ${done[p.n] ? '<span class="tag ok">DONE</span>' : p.ready ? kindTag(p) : '<span class="tag soon">BEING WRITTEN</span>'}</span>
+      <span class="t">${esc(p.t)}</span><span class="r">${esc(p.b)}</span></button>`).join('')}</div>`).join('<div style="height:16px"></div>');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  e.preventDefault(); openDay(+b.dataset.day, b.dataset.sec);
+});
+
+/* ---------- Day ---------- */
+// A run of consecutive array items is one table; its first row is the header.
+const table = ([h, ...rows]) => `<li style="list-style:none;margin-left:-20px"><div class="tbl"><table><thead><tr>${h.map((c) => `<th>${fmt(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></li>`;
+function item(it) {
+  if (it && typeof it === 'object') return `<li class="fig"><figure style="margin:0;display:grid;gap:6px"><div class="svgwrap">${it.fig}</div>${it.cap ? `<figcaption>${fmt(it.cap)}</figcaption>` : ''}</figure></li>`;
+  if (it.startsWith('Q. ')) { // practice question: answer after → stays hidden until tapped
+    const [q, a] = it.slice(3).split(' → ');
+    return `<li class="q">${fmt(q)}${a ? ` <button class="ans" type="button" aria-label="Show answer"><span>${fmt(a)}</span></button>` : ''}</li>`;
+  }
+  if (it.startsWith('★')) return `<li class="hy">${fmt(it.slice(1).trim())}</li>`;
+  if (it.startsWith('!')) return `<li class="trap">${fmt(it.slice(1).trim())}</li>`;
+  return `<li>${fmt(it)}</li>`;
+}
+function items(list) {
+  let out = '', run = [];
+  for (const it of list.concat([''])) {
+    if (Array.isArray(it)) { run.push(it); continue; }
+    if (run.length) { out += table(run); run = []; }
+    if (it) out += item(it);
+  }
+  return out;
+}
+const secHTML = (s, id) => `<div class="panel sec" id="${id}"><h3>${fmt(s[1])}<span class="subj">${esc(s[0])}</span></h3><ul>${items(s[2])}</ul></div>`;
+const isTech = (subj) => !/^(Rajasthan|Reasoning|Maths|Hindi|English|GK|Strategy)/.test(subj);
+
+async function openDay(n, secId) {
+  show('day');
+  const v = $('#v-day');
+  if (!PLAN[n - 1].ready) {
+    v.innerHTML = `<div class="panel dayhead"><p class="eyebrow">Day ${n} of 60</p><h2>${esc(PLAN[n - 1].t)}</h2><p class="sub">${esc(PLAN[n - 1].b)}</p><p class="muted" style="margin-top:8px">These notes are still being written and will appear here soon. Study the days already available meanwhile.</p><div class="row" style="margin-top:8px"><button class="btn" data-day="${n - 1}" ${n === 1 ? 'disabled' : ''}>← Day ${n - 1}</button></div></div>`;
+    window.scrollTo(0, 0); return;
+  }
+  v.innerHTML = '<div class="panel muted">Loading Day ' + n + '…</div>';
+  let d;
+  try { d = await loadDay(n); } catch (e) { v.innerHTML = `<div class="panel">Day ${n} notes could not be loaded. Check your connection and open the day again.</div>`; return; }
+  const p = PLAN[n - 1];
+  let revHTML = '';
+  if (d.rev) { // revision: collect ★ lines from the listed days
+    const [a, z] = d.rev;
+    const src = await Promise.all(Array.from({ length: z - a + 1 }, (_, i) => loadDay(a + i).catch(() => null)));
+    revHTML = src.map((sd, i) => {
+      if (!sd) return '';
+      // Revision keeps every ★ line and every table (tables hold many of the most-asked facts).
+      const keep = sd.s.filter((s) => d.revB === 'only' ? !isTech(s[0]) : (d.revB || isTech(s[0])))
+        .map((s) => s[2].filter((it) => Array.isArray(it) || (typeof it === 'string' && it.startsWith('★'))))
+        .filter((list) => list.length);
+      const nStar = keep.flat().filter((it) => typeof it === 'string').length;
+      return keep.length ? `<div class="panel sec" id="rv${a + i}"><h3>Day ${a + i} · ${esc(PLAN[a + i - 1].t)}<span class="subj">${nStar} ★ points + tables</span></h3><ul>${keep.map(items).join('')}</ul></div>` : '';
+    }).join('');
+  }
+  const secs = d.s.map((s, i) => ({ s, id: 's' + i, tech: isTech(s[0]) }));
+  const tech = secs.filter((x) => x.tech), partB = secs.filter((x) => !x.tech);
+  const toc = (list, label) => list.length ? `<b>${label}</b>${list.map((x) => `<a href="#${x.id}" data-jump="${x.id}">${esc(x.s[1].replace(/\*\*|`/g, ''))}</a>`).join('')}` : '';
+  v.innerHTML = `<div class="panel dayhead">
+      <p class="eyebrow">Day ${n} of 60 ${d.rev ? '· revision' : ''}</p>
+      <h2>${esc(p.t)}</h2><p class="sub">${esc(p.b)}</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ${done[n] ? 'done' : 'primary'}" id="mark">${done[n] ? '✓ Studied' : 'Mark as studied'}</button>
+        ${d.mock ? `<a class="btn" href="${MOCK_URL}" target="_blank" rel="noopener">Then take mock Day ${d.mock} ↗</a>` : ''}
+        <button class="btn" id="showans" type="button">Show all answers</button>
+        <div class="legend"><span><i style="background:var(--mark)"></i>★ high-yield</span><span><i style="background:var(--red-soft)"></i>! trap</span></div>
+      </div>
+    </div>
+    <div class="reader">
+      <nav class="toc panel" aria-label="On this day">${toc(tech, 'Technical')}${toc(partB, 'Part B')}${d.rev ? `<b>Revision</b><a href="#rv${d.rev[0]}" data-jump="rv${d.rev[0]}">★ points, Days ${d.rev[0]}–${d.rev[1]}</a>` : ''}</nav>
+      <div class="notes">
+        ${(d.asked && d.asked.length) || (d.likely && d.likely.length) ? `<div class="pyq">
+          <div class="panel asked"><h3>Previously asked</h3><ul>${(d.asked || []).map((x) => `<li>${fmt(x)}</li>`).join('')}</ul></div>
+          <div class="panel likely"><h3>Likely next</h3><ul>${(d.likely || []).map((x) => `<li>${fmt(x)}</li>`).join('')}</ul></div></div>` : ''}
+        ${tech.length ? `<div class="part">Part A <span>Technical</span></div>${tech.map((x) => secHTML(x.s, x.id)).join('')}` : ''}
+        ${partB.length ? `<div class="part">Part B <span>${esc(p.b)}</span></div>${partB.map((x) => secHTML(x.s, x.id)).join('')}` : ''}
+        ${d.rev ? `<div class="part">Revision <span>every ★ line, Days ${d.rev[0]}–${d.rev[1]}</span></div>${revHTML}` : ''}
+        <div class="dayfoot">
+          <button class="btn" data-day="${n - 1}" ${n === 1 ? 'disabled' : ''}>← Day ${n - 1}</button>
+          <button class="btn" data-day="${n + 1}" ${n === 60 ? 'disabled' : ''}>Day ${n + 1} →</button>
+        </div>
+      </div>
+    </div>`;
+  $('#showans').addEventListener('click', (e) => {
+    const all = document.querySelectorAll('#v-day .ans'), open = [...all].every((x) => x.classList.contains('show'));
+    all.forEach((x) => x.classList.toggle('show', !open)); e.target.textContent = open ? 'Show all answers' : 'Hide answers';
+  });
+  $('#mark').addEventListener('click', () => {
+    if (done[n]) delete done[n]; else done[n] = Date.now();
+    save(); const b = $('#mark'); b.className = 'btn ' + (done[n] ? 'done' : 'primary'); b.textContent = done[n] ? '✓ Studied' : 'Mark as studied';
+  });
+  const target = secId && document.getElementById(secId);
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.ans'); if (b) b.classList.toggle('show');
+});
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-jump]'); if (!a) return;
+  e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------- Topics ---------- */
+function renderTopics() {
+  if ($('#idx').childElementCount) return;
+  const by = new Map();
+  IDX.forEach((d) => d.h.forEach(([subj, h, i]) => { if (!by.has(subj)) by.set(subj, []); by.get(subj).push([d.n, h, i]); }));
+  const order = [...by.keys()].sort((a, b) => (isTech(b) - isTech(a)) || by.get(a)[0][0] - by.get(b)[0][0]);
+  $('#idx').innerHTML = order.map((subj) => `<section><h3>${esc(subj)}</h3>${by.get(subj).map(([n, h, i]) =>
+    `<a href="#" data-day="${n}" data-sec="s${i}"><span>D${n}</span>${esc(h.replace(/\*\*|`/g, ''))}</a>`).join('')}</section>`).join('');
+}
+
+/* ---------- Search ---------- */
+let timer = 0;
+$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(runSearch, 200); });
+async function runSearch() {
+  const q = $('#q').value.trim();
+  const out = $('#hits');
+  if (q.length < 3) { out.innerHTML = ''; return; }
+  out.innerHTML = '<p class="muted small">Searching…</p>';
+  await loadAll();
+  const ql = q.toLowerCase(), hits = [];
+  for (let n = 1; n <= PLAN.length && hits.length < 80; n++) {
+    const d = DAYS[n]; if (!d) continue;
+    d.s.forEach((s, i) => s[2].forEach((it) => {
+      const txt = Array.isArray(it) ? it.join(' · ') : typeof it === 'object' ? (it.cap || '') : it.replace(/^Q\. /, '');
+      if ((s[1] + ' ' + txt).toLowerCase().includes(ql)) hits.push({ n, i, h: s[1], txt });
+    }));
+  }
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  out.innerHTML = hits.length ? `<p class="muted small">${hits.length >= 80 ? '80+' : hits.length} matches</p>` + hits.slice(0, 80).map((h) =>
+    `<button class="hit" data-day="${h.n}" data-sec="s${h.i}"><small>DAY ${h.n} · ${esc(h.h.replace(/\*\*|`/g, ''))}</small><span>${fmt(h.txt.replace(/^[★!]\s*/, '')).replace(re, (m) => `<mark>${m}</mark>`)}</span></button>`).join('')
+    : '<p class="muted small">No matches. Try a shorter word or the Hindi spelling.</p>';
+}
+
+/* ---------- Boot ---------- */
+loadScript('data/index.js').then(() => {
+  renderPlan();
+  const h = location.hash.slice(1);
+  if (/^day\d+$/.test(h)) openDay(Math.min(60, Math.max(1, +h.slice(3))));
+}).catch(() => { $('#next').innerHTML = '<p>The notes index could not be loaded. Reload the page.</p>'; });
+})();
+</script>
+
+</body>
+</html>

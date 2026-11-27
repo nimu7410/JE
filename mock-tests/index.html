@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>AVVNL JEn 50-Day Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* Layout: switchboard panel. Nameplate header, a 50-tile meter board of day papers, and an IBPS-style CBT console for tests. */
+:root {
+  --bg: #eef1ef;
+  --panel: #fbfcfb;
+  --panel-2: #e3e8e5;
+  --ink: #162024;
+  --ink-2: #47545a;
+  --ink-3: #66727a;
+  --line: #cbd3cf;
+  --accent: #1d5fb8;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbe6f6;
+  --amber: #9a6a00;
+  --amber-soft: #f8ecd0;
+  --red: #b42318;
+  --red-soft: #fae1de;
+  --green: #1d7a3b;
+  --green-soft: #daf0e0;
+  --violet: #6a3fb5;
+  --violet-soft: #ebe3f9;
+  --shadow: 0 1px 2px rgba(22, 32, 36, .06), 0 4px 16px rgba(22, 32, 36, .05);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1417; --panel: #172024; --panel-2: #1f2a2f; --ink: #e6ecee; --ink-2: #aab6bc; --ink-3: #8a979e; --line: #2c3a40;
+    --accent: #72a6f2; --accent-ink: #0b1522; --accent-soft: #1a2b43; --amber: #e0b04a; --amber-soft: #3a2f13; --red: #f17a6e; --red-soft: #3f1f1b;
+    --green: #56c47c; --green-soft: #143222; --violet: #b49cf0; --violet-soft: #2c2443; --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1417; --panel: #172024; --panel-2: #1f2a2f; --ink: #e6ecee; --ink-2: #aab6bc; --ink-3: #8a979e; --line: #2c3a40;
+  --accent: #72a6f2; --accent-ink: #0b1522; --accent-soft: #1a2b43; --amber: #e0b04a; --amber-soft: #3a2f13; --red: #f17a6e; --red-soft: #3f1f1b;
+  --green: #56c47c; --green-soft: #143222; --violet: #b49cf0; --violet-soft: #2c2443; --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
+
+/* Header nameplate */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px 20px; padding-block: 10px; flex-wrap: wrap; }
+.plate { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.plate b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: .02em; }
+.plate .plate-sub { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.phase { display: inline-flex; gap: 3px; align-self: center; }
+.phase i { width: 6px; height: 18px; border-radius: 2px; display: block; }
+.phase i:nth-child(1) { background: #c62828; } .phase i:nth-child(2) { background: #e0a400; } .phase i:nth-child(3) { background: #1d5fb8; }
+nav.tabs { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+nav.tabs button { border: 0; background: none; padding: 7px 12px; border-radius: 6px; color: var(--ink-2); font-weight: 500; }
+nav.tabs button[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
+.sync { font-size: .75rem; color: var(--ink-3); width: 100%; text-align: right; margin-top: -6px; }
+
+main { padding-block: 22px 60px; }
+.view { display: grid; gap: 22px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.muted { color: var(--ink-2); }
+.small { font-size: .85rem; }
+
+.btn { border: 1px solid var(--line); background: var(--panel); padding: 9px 16px; border-radius: 8px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--red); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* Home */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.next h2 { font-size: 2.3rem; margin-top: 6px; }
+.next .sub { margin-top: 6px; color: var(--ink-2); }
+.next .row { margin-top: 18px; }
+.split { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+.split span { font-family: var(--font-mono); font-size: .75rem; padding: 3px 8px; border-radius: 4px; background: var(--panel-2); color: var(--ink-2); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.stat { background: var(--panel); padding: 14px 16px; }
+.stat b { display: block; font-size: 1.7rem; font-weight: 600; line-height: 1.15; }
+.stat span { font-size: .8rem; color: var(--ink-2); }
+.resume { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--amber-soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.resume p { flex: 1 1 240px; }
+
+.board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+.tile { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 12px 12px 10px; display: grid; gap: 6px; align-content: start; min-height: 128px; position: relative; }
+.tile:hover { border-color: var(--accent); }
+.tile .d { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .75rem; color: var(--ink-3); letter-spacing: .06em; }
+.tile .t { font-weight: 600; font-size: .92rem; line-height: 1.3; }
+.tile .r { font-size: .78rem; color: var(--ink-2); line-height: 1.35; }
+.tile .bar { height: 4px; border-radius: 2px; background: var(--panel-2); overflow: hidden; margin-top: auto; }
+.tile .bar i { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+.tag { font-family: var(--font-mono); font-size: .68rem; padding: 1px 6px; border-radius: 3px; letter-spacing: .05em; }
+.tag.mock { background: var(--violet-soft); color: var(--violet); }
+.tag.rev { background: var(--accent-soft); color: var(--accent); }
+.tag.gap { background: var(--amber-soft); color: var(--amber); }
+.score { font-family: var(--font-mono); font-weight: 600; font-size: .78rem; }
+.good { color: var(--green); } .mid { color: var(--amber); } .low { color: var(--red); }
+.fill-good { background: var(--green); } .fill-mid { background: var(--amber); } .fill-low { background: var(--red); }
+
+/* Guide */
+.guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.guide .wide { grid-column: 1 / -1; }
+.guide h3 { margin-bottom: 10px; }
+.guide p + p, .guide p + ul, .guide ul + p { margin-top: 10px; }
+.guide ul { margin: 0; padding-left: 20px; }
+.guide li { margin: 4px 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+.hbars { display: grid; gap: 7px; }
+.hb { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-size: .86rem; }
+.hb .track { min-width: 0; border-left: 1px solid var(--ink-3); }
+.hb .track i { display: block; height: 14px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+.hb .val { font-family: var(--font-mono); font-size: .75rem; color: var(--ink-2); white-space: nowrap; }
+.faq details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin-top: 8px; color: var(--ink-2); }
+.must { columns: 2 280px; column-gap: 28px; }
+.must div { break-inside: avoid; margin-bottom: 14px; }
+.must b { display: block; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 2px; }
+.must p { font-size: .88rem; color: var(--ink-2); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; font-size: .9rem; }
+
+/* Topic ranking */
+.tier { font-family: var(--font-mono); font-size: .7rem; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.tier.t1 { background: var(--red-soft); color: var(--red); }
+.tier.t2 { background: var(--amber-soft); color: var(--amber); }
+.tier.t3 { background: var(--accent-soft); color: var(--accent); }
+.tier.t4 { background: var(--panel-2); color: var(--ink-2); }
+.ptsbar { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+.ptsbar b { flex: 1; height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.ptsbar i { display: block; height: 100%; background: var(--accent); }
+.daychips { display: flex; flex-wrap: wrap; gap: 4px; }
+.daychips button { border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 1px 6px; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-2); }
+.daychips button:hover { border-color: var(--accent); color: var(--ink); }
+.rankgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 28px; }
+.rankgrid h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.olr { margin: 0; padding-left: 22px; font-size: .9rem; }
+.olr li { margin: 5px 0; }
+.olr li span { color: var(--ink-2); font-size: .84rem; }
+
+/* Test console */
+.console { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; }
+.tbar { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; }
+.tbar h2 { font-size: 1.45rem; }
+.tbar .grow { flex: 1 1 200px; min-width: 0; }
+.timer { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; background: var(--panel-2); font-variant-numeric: tabular-nums; }
+.timer.warn { background: var(--red-soft); color: var(--red); }
+.secnav { display: flex; gap: 6px; flex-wrap: wrap; }
+.secnav button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 11px; font-size: .8rem; color: var(--ink-2); }
+.secnav button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.qcard { display: grid; gap: 16px; }
+.qhead { display: flex; gap: 8px 14px; align-items: baseline; flex-wrap: wrap; font-size: .82rem; color: var(--ink-2); }
+.qhead .qno { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--ink); }
+.qhead .mk { font-family: var(--font-mono); margin-left: auto; }
+.qtext { font-size: 1.08rem; line-height: 1.6; white-space: normal; }
+.opts { display: grid; gap: 9px; }
+.opt { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 12px; line-height: 1.45; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .ol { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: .85rem; background: var(--panel-2); color: var(--ink-2); }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .ol { background: var(--accent); color: var(--accent-ink); }
+.opt.right { border-color: var(--green); background: var(--green-soft); }
+.opt.right .ol { background: var(--green); color: var(--panel); }
+.opt.wrong { border-color: var(--red); background: var(--red-soft); }
+.opt.wrong .ol { background: var(--red); color: var(--panel); }
+.opt:disabled { cursor: default; opacity: 1; }
+.explain { border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 10px; }
+.explain .verdict { font-weight: 600; }
+.box { border-radius: 8px; padding: 10px 12px; font-size: .93rem; line-height: 1.55; }
+.box b { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 3px; color: var(--ink-3); }
+.box.ex { background: var(--panel-2); }
+.box.sc { background: var(--amber-soft); }
+.qfoot { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+.qfoot .row { gap: 8px; }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 74px); display: grid; gap: 14px; }
+.pal-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: .75rem; color: var(--ink-2); }
+.pal-legend span { display: flex; align-items: center; gap: 6px; }
+.pal-legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+.pal-group { display: grid; gap: 6px; }
+.pal-group h4 { margin: 0; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; }
+.pal button { height: 32px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel); font-family: var(--font-mono); font-size: .78rem; padding: 0; position: relative; }
+.pal button.seen { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.pal button.ans { background: var(--green); border-color: var(--green); color: var(--panel); }
+.pal button.mk { background: var(--violet); border-color: var(--violet); color: var(--panel); }
+.pal button.mk.ans::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 1.5px var(--panel); }
+.pal button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pal button.rt { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.pal button.wr { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.paltoggle { display: none; }
+
+/* Result */
+.res-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; }
+.big { font-family: var(--font-body); font-weight: 600; font-size: 3.6rem; line-height: 1; }
+.big small { font-size: 1.2rem; color: var(--ink-3); font-weight: 500; }
+.meter { position: relative; height: 12px; border-radius: 6px; background: var(--panel-2); margin: 18px 0 6px; }
+.meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.meter u { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.meter-scale { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .7rem; color: var(--ink-3); }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 16px; }
+.kv div span { display: block; font-size: .78rem; color: var(--ink-2); }
+.kv div b { font-size: 1.25rem; font-weight: 600; }
+
+/* Review */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: .82rem; }
+.filters button.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.rlist { display: grid; gap: 14px; }
+.rv { background: var(--panel); border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.rv.ok { border-left-color: var(--green); } .rv.bad { border-left-color: var(--red); } .rv.skip { border-left-color: var(--ink-3); } .rv.study { border-left-color: var(--accent); }
+.rv .qhead .qno { font-size: 1.25rem; }
+.chip { font-family: var(--font-mono); font-size: .7rem; padding: 2px 7px; border-radius: 4px; letter-spacing: .04em; }
+.chip.ok { background: var(--green-soft); color: var(--green); } .chip.bad { background: var(--red-soft); color: var(--red); } .chip.skip { background: var(--panel-2); color: var(--ink-2); }
+.ropts { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.ropts li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 6px; border: 1px solid transparent; }
+.ropts li .ol { font-family: var(--font-mono); font-weight: 600; color: var(--ink-3); }
+.ropts li.right { background: var(--green-soft); border-color: var(--green); }
+.ropts li.wrong { background: var(--red-soft); border-color: var(--red); }
+.ropts li em { font-style: normal; font-family: var(--font-mono); font-size: .7rem; color: var(--ink-2); }
+
+/* Progress chart */
+.chart { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; }
+.yax { position: relative; height: 220px; font-family: var(--font-mono); font-size: .68rem; color: var(--ink-3); }
+.yax span { position: absolute; right: 0; transform: translateY(50%); }
+.plot { position: relative; height: 220px; border-bottom: 1px solid var(--ink-3); }
+.plot .gl { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+.plot .tg { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--green); }
+.plot .tg span { position: absolute; right: 0; top: -20px; font-family: var(--font-mono); font-size: .7rem; color: var(--ink-2); background: var(--panel); padding: 0 4px; }
+.cols { position: absolute; inset: 0; display: grid; align-items: end; }
+.cols button { height: 100%; border: 0; background: none; padding: 0 1px; display: flex; align-items: flex-end; justify-content: center; }
+.cols button i { display: block; width: 100%; max-width: 14px; border-radius: 3px 3px 0 0; background: var(--accent); }
+.cols button:hover i, .cols button:focus-visible i { filter: brightness(1.15); }
+.xax { grid-column: 2; display: grid; font-family: var(--font-mono); font-size: .65rem; color: var(--ink-3); }
+.xax span { text-align: center; }
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--panel); font-size: .78rem; padding: 6px 9px; border-radius: 6px; max-width: 240px; }
+.mbar { height: 8px; border-radius: 4px; background: var(--panel-2); min-width: 80px; position: relative; overflow: hidden; }
+.mbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+
+/* Dialog */
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 0; width: min(560px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
+dialog::backdrop { background: rgba(10, 16, 20, .45); }
+.dlg { padding: 20px; display: grid; gap: 14px; max-height: calc(100vh - 80px); overflow-y: auto; }
+.dlg h3 { font-size: 1.6rem; }
+.field { display: grid; gap: 4px; font-size: .88rem; }
+.field select { padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); }
+.check { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .hero, .guide, .res-top { grid-template-columns: minmax(0, 1fr); }
+  .console { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .side.collapsed .pal-body { display: none; }
+  .paltoggle { display: inline-flex; }
+  .next h2 { font-size: 1.9rem; }
+  .hb { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 78px; }
+}
+@media (max-width: 480px) {
+  .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tile { min-height: 120px; }
+  .tile .r { display: none; }
+  .plate .plate-sub { display: none; }
+  .sync { text-align: left; margin-top: 0; }
+  .big { font-size: 2.8rem; }
+  .qtext { font-size: 1rem; }
+  .xax span:not(:nth-child(5n)) { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="plate"><span class="phase" aria-hidden="true"><i></i><i></i><i></i></span><b>AVVNL JEn-I</b><span class="plate-sub">Electrical · 50-day plan + 10 bonus papers</span></div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button data-go="home" aria-current="page">Papers</button>
+      <button data-go="guide">Exam guide</button>
+      <button data-go="rank">Topic ranking</button>
+      <button data-go="progress">Progress</button>
+    </nav>
+    <div class="sync" id="sync">Progress is saved on this device.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="resume" id="resume" hidden></div>
+    <div class="hero">
+      <div class="panel next" id="next"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel">
+      <div class="board-head">
+        <div>
+          <h2 id="boardh">The 50 papers</h2>
+          <p class="muted small" id="boardp">Each paper is a half-length copy of the real CBT: 70 questions, 100 marks, 60 minutes. Your marks out of 100 are your percentage.</p>
+        </div>
+        <div class="legend"><span><i class="fill-good"></i>80% and above</span><span><i class="fill-mid"></i>60–79%</span><span><i class="fill-low"></i>Below 60%</span></div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="view" id="v-guide" hidden>
+    <div class="guide">
+      <div class="panel wide">
+        <p class="eyebrow">Common recruitment · Advt. RVUN/Rectt.-2026-27/01</p>
+        <h2 style="margin-top:6px">What the AVVNL JEn-I (Electrical) exam looks like</h2>
+        <p class="muted" style="margin-top:10px;max-width:70ch">Junior Engineer-I posts in the five Rajasthan power companies (RVUN, RVPN, JVVN, AVVN, JdVVN) are filled through one common computer-based test. The 2026 cycle has 727 JEn-I (Electrical) vacancies, 144 of them in AVVN. Eligibility is a B.E./B.Tech in Electrical or Electrical &amp; Electronics Engineering. There is no interview: the CBT merit list decides selection, followed by document verification.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Scheme of the CBT</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Part / subject</th><th class="n">Questions</th><th class="n">Marks</th></tr></thead>
+          <tbody>
+            <tr><td><b>Part A</b> · Professional knowledge (Electrical)</td><td class="n">60</td><td class="n">120</td></tr>
+            <tr><td><b>Part B</b> · Reasoning &amp; mental ability</td><td class="n">8</td><td class="n">8</td></tr>
+            <tr><td>GK &amp; everyday science · Rajasthan</td><td class="n">36</td><td class="n">36</td></tr>
+            <tr><td>GK &amp; everyday science · India, world &amp; science</td><td class="n">12</td><td class="n">12</td></tr>
+            <tr><td>Hindi general</td><td class="n">8</td><td class="n">8</td></tr>
+            <tr><td>English general</td><td class="n">8</td><td class="n">8</td></tr>
+            <tr><td>Mathematics</td><td class="n">8</td><td class="n">8</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total · 2 hours, online CBT</td><td class="n">140</td><td class="n">200</td></tr></tfoot>
+        </table></div>
+        <p class="muted small" style="margin-top:10px">Part A carries 60% of the marks and Part B 40%. Each Part A question is worth 2 marks. Questions are bilingual (Hindi and English) except the Hindi and English sections. Wrong answers attract negative marking. Papers in this series deduct ¼ of the question's marks by default; you can change this before each test if your admit card states a different rule.</p>
+      </div>
+
+      <div class="panel">
+        <h3>How the pattern has changed</h3>
+        <ul>
+          <li><b>2011 and 2013:</b> offline papers of 125 questions (100 technical, 25 general and Rajasthan awareness) with five options each, 2½ hours, no negative marking.</li>
+          <li><b>2018:</b> online in shifts, with 60 technical questions worth 120 marks out of 200. Candidates found it fact-based: only 4–6 numericals among the 60.</li>
+          <li><b>2021 and 2025:</b> the 140-question, 200-mark CBT above, with ¼ negative marking. The April 2025 paper was rated moderate to difficult and leaned towards numericals.</li>
+          <li><b>What this means:</b> technical knowledge alone no longer wins. The 36 Rajasthan GK questions carry 18% of the total, more than any single technical subject.</li>
+        </ul>
+        <p class="callout" style="margin-top:12px">As of 4 October 2026 the CBT date has not been announced. Coaching sites expect October–November 2026. Watch energy.rajasthan.gov.in for the date and admit card.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Part A: expected weightage (out of 60 questions)</h3>
+        <p class="muted small" style="margin-bottom:12px">The notification does not split Part A by subject. These counts come from the previous-paper analysis in <button class="btn ghost small" data-go="rank" style="padding:0 4px;border:0;color:var(--accent)">Topic ranking</button>, nudged towards power systems because 2018 candidates reported a theory-heavy power-systems paper.</p>
+        <div class="hbars" id="wbars"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Your 80% plan: 160 of 200</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Section</th><th class="n">Max</th><th class="n">Target right</th><th class="n">Target marks</th></tr></thead>
+          <tbody>
+            <tr><td>Part A Technical</td><td class="n">120</td><td class="n">53 / 60</td><td class="n">≈ 104</td></tr>
+            <tr><td>Rajasthan GK</td><td class="n">36</td><td class="n">28 / 36</td><td class="n">≈ 26</td></tr>
+            <tr><td>India/World GK &amp; Science</td><td class="n">12</td><td class="n">9 / 12</td><td class="n">≈ 8</td></tr>
+            <tr><td>Reasoning, Maths, Hindi, English</td><td class="n">32</td><td class="n">28 / 32</td><td class="n">≈ 27</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total (after negatives)</td><td class="n">200</td><td class="n"></td><td class="n">≈ 165</td></tr></tfoot>
+        </table></div>
+        <ul style="margin-top:12px">
+          <li>Score 80+ in a day's paper consistently and you are on track. Retake any day below 70 three days later.</li>
+          <li>Reasoning, Maths, Hindi and English are the cheapest marks: they need practice, not memory. Aim for 7/8 in each.</li>
+          <li>Guess wisely. With ¼ negative marking a blind guess among four options still gains 1/16 of the question's marks on average, and every option you eliminate improves the odds. With ⅓ negative marking a blind guess only breaks even, so guess after ruling out at least one option.</li>
+        </ul>
+      </div>
+
+      <div class="panel wide">
+        <h3>Must-know topics (asked again and again)</h3>
+        <div class="must" id="must"></div>
+      </div>
+
+      <div class="panel wide">
+        <h3>The day-by-day plan</h3>
+        <p class="muted small" style="margin-bottom:10px">Days 1–44 each focus on one technical area (30 questions) while Part B rotates through the Rajasthan GK syllabus. Days 10, 20, 30 and 40 are revision mocks. Days 45–50 are full-syllabus mocks at exam weightage. Days 51–58 are bonus papers on what previous papers asked but the plan covered thinly (signals, electronics, instrumentation, numerical drills, puzzles, Hindi passages, sentence rearrangement and 2025–26 current affairs). Days 59 and 60 are full-length mocks of 140 questions in 120 minutes, exactly like the real CBT.</p>
+        <div class="tbl"><table>
+          <thead><tr><th class="n">Day</th><th>Technical focus (Part A)</th><th>Rajasthan GK focus</th></tr></thead>
+          <tbody id="plan"></tbody>
+        </table></div>
+      </div>
+
+      <div class="panel wide faq">
+        <h3>Frequently asked questions</h3>
+        <details><summary>Will 80% in these papers guarantee selection?</summary><p>No paper series can promise that, and you should distrust anyone who does. The real questions are unknown, the cut-off depends on vacancies and on how everyone else scores, and scores are equated across shifts. What the record shows: the 2025 general-category cut-off for JEn Electrical was 122 of 200 (61%), and candidates reported 2018 general cut-offs of about 122–131 (61–66%). Eighty percent is 160, well above all of these. So if you reach 80% here on first attempts in exam mode, including the full-length mocks, you will be in a strong position, but it is still not a guarantee. Retakes overstate your level because you have seen the questions, so judge yourself by first attempts.</p></details>
+        <details><summary>Is there negative marking?</summary><p>Yes. The 2026 notification says every wrong answer carries negative marks but does not state the fraction. In the 2021 and 2025 exams it was ¼ of the question's marks. Confirm on the admit card and set the same fraction in this app before a test.</p></details>
+        <details><summary>Are the questions in Hindi or English?</summary><p>Both. Every question except those in the Hindi general and English general sections is shown in Hindi and English.</p></details>
+        <details><summary>What level are the technical questions?</summary><p>Graduate level (B.E./B.Tech). Expect direct concept questions, standard formula numericals (EMF equations, slip, efficiency, regulation, fault MVA, load factor) and practical distribution-sector questions on transformers, meters, earthing, protection and safety rules.</p></details>
+        <details><summary>How much Rajasthan GK should I prepare?</summary><p>A lot: 36 questions, the single largest block in Part B, and candidates rated it the toughest section in 2021. Earlier papers asked most about current affairs and schemes, fairs and festivals, history and founders of states, lakes and geography, and forts and heritage sites. This series asks 18 Rajasthan questions in every paper.</p></details>
+        <details><summary>What does Mathematics cover?</summary><p>Class XII level. The 2021 paper asked permutations and combinations, probability, profit and loss, simplification, integration, a differential equation and a matrix question.</p></details>
+        <details><summary>How should I use the two test modes?</summary><p>Exam mode is timed (60 minutes for 70 questions, the real exam pace) and shows answers only after you submit. Practice mode shows the answer, explanation and shortcut right after each question. Take each day's paper in exam mode first, then study every solution, including the ones you got right.</p></details>
+        <details><summary>Where is my progress saved?</summary><p>On this device, and also in your claude.ai account when the page is opened from its claude.ai link while signed in, so it follows you across devices.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC RANKING -->
+  <section class="view" id="v-rank" hidden>
+    <div class="panel">
+      <p class="eyebrow">Previous papers, question by question</p>
+      <h2 style="margin-top:6px">Which topics are asked most</h2>
+      <p class="muted" style="margin-top:10px;max-width:72ch">Every technical question in the two complete Rajasthan Vidyut JEn (Electrical) papers in the public domain, 28 August 2011 and 21 December 2013 (released under RTI), was tagged by topic. Complete papers from the 2018, 2021 and 2025 CBTs are not freely available, so those years use candidates' recall and coaching-institute analyses and are shown in their own columns.</p>
+      <div class="tbl" style="margin-top:14px"><table>
+        <thead><tr><th>Exam</th><th>What could be used</th><th class="n">Sample</th></tr></thead>
+        <tbody>
+          <tr><td>28 Aug 2011 · offline</td><td>Complete paper: 100 technical + 25 general questions</td><td class="n">100 technical</td></tr>
+          <tr><td>21 Dec 2013 · offline</td><td>Complete paper: 100 technical + 25 Rajasthan and general questions</td><td class="n">100 + 25</td></tr>
+          <tr><td>29–30 Jul 2018 · CBT</td><td>Questions recalled by candidates on the PagalGuy forum, and their comments on the paper</td><td class="n">37 recalled</td></tr>
+          <tr><td>Sep 2021 · CBT</td><td>Part B topic counts from Testbook's exam analysis</td><td class="n">Part B</td></tr>
+          <tr><td>11–12 Apr 2025 · CBT</td><td>Topics named in Adda247's exam analysis; cut-offs from Testbook</td><td class="n">8 topics</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="panel">
+      <h3>Part A topics, most asked first</h3>
+      <p class="muted small" style="margin:4px 0 12px;max-width:80ch">Points = questions in the 2011 and 2013 papers, plus 2 for every question recalled from 2018, plus 3 if the topic was named in the 2025 analysis. Recalled topics count extra because each stands in for questions nobody wrote down. Very high: 14+ points · High: 7–13 · Medium: 3–6 · Low: 0–2.</p>
+      <div class="tbl"><table style="min-width:860px">
+        <thead><tr><th class="n">#</th><th>Topic</th><th class="n">2011</th><th class="n">2013</th><th class="n">2018*</th><th>2025†</th><th>Points</th><th>Priority</th><th class="n">In this series</th><th>Your accuracy</th><th>Main days</th></tr></thead>
+        <tbody id="rankT"></tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:10px">* questions recalled by candidates · † topic named in the 2025 analysis · "Low" means rarely asked in these Rajasthan papers, not safe to skip: every Part A question is worth 2 marks. Click a day to open it.</p>
+    </div>
+
+    <div class="guide">
+      <div class="panel">
+        <h3>By subject group</h3>
+        <p class="muted small" style="margin:4px 0 12px">Share of all points above, and what that share would mean in a 60-question Part A.</p>
+        <div class="hbars" id="rankG"></div>
+      </div>
+      <div class="panel">
+        <h3>What the papers tell us</h3>
+        <ul>
+          <li>Machines, circuits and measurements together made up about half of the 2011 and 2013 technical questions (101 of 200).</li>
+          <li>2011 was a basics paper: AC circuits, measurements, machines and batteries. 2013 was GATE-like, heavy on control (13), signals (12) and power electronics (11), and was widely called out of syllabus.</li>
+          <li>2018 candidates reported only 4–6 numericals in 60 questions: mostly facts and theory of power systems and machines (cables, sag, corona, synchronous condenser, auto-transformer, Q-meter, SCR triggering, PN junction).</li>
+          <li>The April 2025 paper was described as moderate to difficult and more numerical, naming the auto-transformer, EX-OR gate, Z-transform, Wheatstone bridge, dielectric loss, energy in an inductor, TRIAC and ABCD parameters.</li>
+          <li><b>So:</b> know the standard numericals of machines, circuits and measurements cold, keep one-line facts ready for power systems and electronics, and do not neglect signals: it appeared in 2013, 2018 and 2025.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Part B: what gets asked</h3>
+      <p class="muted small" style="margin:4px 0 14px">Rajasthan GK from the 2013 paper (22 questions) plus topics recalled from 2018 and 2021. The other sections follow Testbook's count for a September 2021 shift, which uses the same 8 / 36 / 12 / 8 / 8 / 8 split as today.</p>
+      <div class="rankgrid" id="rankB"></div>
+    </div>
+
+    <div class="guide">
+      <div class="panel">
+        <h3>Cut-offs in earlier cycles</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Cycle</th><th>Company</th><th>Cut-off out of 200</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>2025</td><td>JEn Electrical, all five</td><td class="num">UR 122 · OBC 113 · SC 105 · ST 99</td><td>Testbook</td></tr>
+            <tr><td>2018</td><td>RVUN</td><td class="num">UR 131</td><td>candidates, PagalGuy</td></tr>
+            <tr><td>2018</td><td>JVVN</td><td class="num">UR 128.75 · OBC 117.25</td><td>candidates, PagalGuy</td></tr>
+            <tr><td>2018</td><td>RVPN</td><td class="num">UR 122.25</td><td>candidates, PagalGuy</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted small" style="margin-top:10px">Your 80% target is 160. Cut-offs move with vacancies, applicants and difficulty; the 2026 cycle has 727 JEn Electrical posts. The minimum to qualify at all is 30% in each Part (20% for reserved categories).</p>
+      </div>
+      <div class="panel">
+        <h3>Short on time? Take these papers first</h3>
+        <p class="muted small" style="margin:4px 0 12px">Topic papers sorted by the average points of their technical questions, so the most-asked material comes first. Finish with the mocks.</p>
+        <div id="fast"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="v-progress" hidden>
+    <div class="stats" id="pstats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+    <div class="panel">
+      <h3>Best score by day</h3>
+      <p class="muted small" style="margin:4px 0 14px">Percentage in your best attempt of each paper. The green line is the 80% target.</p>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="panel">
+      <h3>Accuracy by topic</h3>
+      <p class="muted small" style="margin:4px 0 12px">From your latest attempt of every paper, weakest first. Mastery = questions right ÷ questions asked, so skipped questions count against it. Priority comes from the previous-paper ranking: fix weak topics with high priority first.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Topic</th><th>Priority</th><th class="n">Asked</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Skipped</th><th>Mastery</th></tr></thead>
+        <tbody id="topics"></tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h3>Attempt history</h3>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">Day</th><th>When</th><th>Mode</th><th class="n">Score</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Time</th><th></th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table></div>
+      <div class="row" style="margin-top:14px"><button class="btn danger" id="reset">Erase all progress</button><span class="small muted" id="resetmsg"></span></div>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section class="view" id="v-test" hidden>
+    <div class="panel tbar">
+      <div class="grow"><p class="eyebrow" id="tmode"></p><h2 id="ttitle"></h2></div>
+      <span class="timer" id="timer" role="timer" aria-live="off">60:00</span>
+      <button class="btn primary" id="submit">Submit</button>
+      <button class="btn ghost" id="quit">Save &amp; exit</button>
+    </div>
+    <div class="console">
+      <div class="panel qcard" id="qcard"></div>
+      <aside class="panel side collapsed" id="side">
+        <div class="row" style="justify-content:space-between"><b id="palcount"></b><button class="btn ghost paltoggle" id="paltoggle" aria-expanded="false">Show question palette</button></div>
+        <div class="pal-body">
+          <div class="pal-legend" style="margin-bottom:12px">
+            <span><i style="background:var(--green)"></i>Answered</span>
+            <span><i style="background:var(--red-soft);border-color:var(--red)"></i>Not answered</span>
+            <span><i style="background:var(--violet)"></i>Marked</span>
+            <span><i></i>Not visited</span>
+          </div>
+          <div id="palette" style="display:grid;gap:12px"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="v-result" hidden></section>
+
+  <!-- REVIEW -->
+  <section class="view" id="v-review" hidden></section>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+// Fonts load without blocking the page, so it still works offline or on slow networks.
+const fontLink = document.createElement('link');
+fontLink.rel = 'stylesheet';
+fontLink.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Devanagari:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
+document.head.appendChild(fontLink);
+
+/* ---------- Plan & constants ---------- */
+const PLAN = [
+  ['Basic Electrical & DC Circuits', 'Location, Extent & Administration'],
+  ['Network Analysis & Theorems', 'Physiography: Aravalli, Desert, Plains & Plateau'],
+  ['AC Fundamentals & Single-phase Circuits', 'Rivers & Drainage'],
+  ['Resonance & Three-phase Circuits', 'Lakes & Climate'],
+  ['Transients, Two-port Networks & Filters', 'Soils, Vegetation & Forests'],
+  ['Electromagnetic Fields', 'Wildlife & Protected Areas'],
+  ['Electrical Materials & Magnetic Circuits', 'Agriculture & Animal Husbandry'],
+  ['Measurements I: Errors & Indicating Instruments', 'Irrigation & Water Projects'],
+  ['Measurements II: Power, Energy & Instrument Transformers', 'Minerals & Mining'],
+  ['Revision Mock 1 (Days 1–9)', 'Geography Revision'],
+  ['Measurements III: Bridges, CRO & Transducers', 'Power Sector of Rajasthan'],
+  ['Transformer I: Principle, EMF & Equivalent Circuit', 'Industries & Industrial Development'],
+  ['Transformer II: Tests, Regulation & Efficiency', 'Transport & Tourism'],
+  ['Transformer III: Three-phase, Parallel, Auto & Special', 'Population (Census 2011) & Tribes'],
+  ['DC Machines I: Generators', 'Ancient Civilisations & Janapadas'],
+  ['DC Machines II: Motors, Speed Control & Testing', 'Gurjara-Pratiharas & Chauhans'],
+  ['Induction Motor I: Principle, Slip & Torque', 'Guhilas & Sisodias of Mewar'],
+  ['Induction Motor II: Starting, Speed Control & 1-phase Motors', 'Rathores of Marwar & Bikaner'],
+  ['Synchronous Generator', 'Kachhwahas, Bhatis, Hadas & Other States'],
+  ['Revision Mock 2 (Days 11–19)', 'History Revision'],
+  ['Synchronous Motor & Special Machines', 'Mughals, Marathas & the British'],
+  ['Power Generation: Conventional & Renewable', 'The 1857 Revolt in Rajasthan'],
+  ['Load Curves, Tariffs & Power Factor Improvement', 'Peasant & Tribal Movements'],
+  ['Transmission Lines: Parameters & Performance', 'Praja Mandals & Freedom Fighters'],
+  ['Overhead Lines: Sag, Insulators & Corona', 'Integration of Rajasthan'],
+  ['Underground Cables & Distribution Systems', 'Forts & Palaces'],
+  ['Per-unit System & Fault Analysis', 'Temples, Havelis & Stepwells'],
+  ['Stability, Load Flow, HVDC & FACTS', 'Folk Deities'],
+  ['Switchgear: Fuses & Circuit Breakers', 'Saints & Sects'],
+  ['Revision Mock 3 (Days 21–29)', 'Culture Revision'],
+  ['Protection I: Relays', 'Fairs & Festivals'],
+  ['Protection II: Apparatus, Surges & Earthing', 'Folk Dances & Folk Theatre'],
+  ['Control Systems I: Transfer Function & Time Response', 'Folk Music & Instruments'],
+  ['Control Systems II: Stability & Frequency Response', 'Painting Schools'],
+  ['Analog Electronics I: Diodes, BJT & FET', 'Handicrafts, Costumes & Ornaments'],
+  ['Analog Electronics II: Amplifiers, Op-amps & Oscillators', 'Language, Dialects & Literature'],
+  ['Digital Electronics & Microprocessor Basics', 'Governor, Chief Minister & Legislature'],
+  ['Power Electronics I: Devices & Commutation', 'Judiciary, RPSC & State Bodies'],
+  ['Power Electronics II: Converters & Inverters', 'Panchayati Raj & Urban Bodies'],
+  ['Revision Mock 4 (Days 31–39)', 'Polity Revision'],
+  ['Electric Drives', 'Economy, Budget & Welfare Schemes'],
+  ['Utilization I: Illumination, Heating & Welding', 'Personalities & Awards'],
+  ['Utilization II & Signals and Systems', 'State Symbols, Firsts & Nicknames'],
+  ['Safety, Earthing, Rules & Discom Practice', 'Recent Developments'],
+  ['Full Mock 1', 'Mixed Rajasthan GK'],
+  ['Full Mock 2', 'Mixed Rajasthan GK'],
+  ['Full Mock 3', 'Mixed Rajasthan GK'],
+  ['Full Mock 4', 'Mixed Rajasthan GK'],
+  ['Full Mock 5: High-frequency Topics', 'Mixed Rajasthan GK'],
+  ['Grand Mock: Must-know Topics', 'Mixed Rajasthan GK'],
+  ['Signals & Systems I: Signals, LTI Systems, Fourier & Sampling', 'Regional States, Founders & Titles'],
+  ['Signals & Systems II: Laplace, Z-transform & Communication', 'Forts, Palaces & Heritage Sites'],
+  ['Semiconductor Physics & Analog Electronics III', 'Lakes, Climate & Rainfall'],
+  ['Digital Electronics II & the 8085 Microprocessor', 'Fairs, Festivals & Folk Dances'],
+  ['Measurements IV & Instrumentation', 'Current Affairs 2026'],
+  ['Circuits Numerical Drill (with 2011 exam numericals)', 'Agriculture, Livestock & Minerals'],
+  ['Machines & Power Systems Numerical Drill', 'Current Affairs 2025 & Power Sector'],
+  ['Control, Power Electronics, Fields & Materials Drill', 'Literature, Personalities & Transport'],
+  ['Full-length Mock A: 140 questions, 120 minutes', 'Mixed Rajasthan GK & Current Affairs'],
+  ['Full-length Mock B: 140 questions, 120 minutes', 'Mixed Rajasthan GK & Current Affairs'],
+];
+const ND = PLAN.length;
+// Days 51–58 fill gaps found in previous papers; 59–60 are full-length (140 questions, 120 minutes).
+const kind = (n) => (n > 58 ? 'full' : n > 50 ? 'gap' : n >= 45 ? 'mock' : n % 10 === 0 ? 'rev' : '');
+const KIND = {
+  mock: ['mock', 'FULL MOCK', 'full-syllabus mock'],
+  rev: ['rev', 'REVISION', 'revision mock'],
+  gap: ['gap', 'PYQ GAP-FILLER', 'bonus paper built from the previous-paper analysis'],
+  full: ['mock', 'FULL LENGTH', 'full-length mock, the same size and time as the real CBT'],
+};
+const size = (n) => (kind(n) === 'full' ? 2 : 1); // full-length papers are twice a day paper
+const paperLine = (n) => `${70 * size(n)} questions · ${100 * size(n)} marks · ${60 * size(n)} minutes`;
+const SECS = [
+  { k: 'T', name: 'Part A · Technical', short: 'Technical', marks: 2 },
+  { k: 'L', name: 'Reasoning & Mental Ability', short: 'Reasoning', marks: 1 },
+  { k: 'R', name: 'GK · Rajasthan', short: 'Rajasthan GK', marks: 1 },
+  { k: 'G', name: 'GK · India, World & Science', short: 'GK & Science', marks: 1 },
+  { k: 'H', name: 'Hindi General', short: 'Hindi', marks: 1 },
+  { k: 'E', name: 'English General', short: 'English', marks: 1 },
+  { k: 'M', name: 'Mathematics', short: 'Maths', marks: 1 },
+];
+const SEC = Object.fromEntries(SECS.map((s, i) => [s.k, { ...s, i }]));
+const WEIGHT = [
+  ['Electrical Machines', 11], ['Circuits & Networks', 9], ['Measurements & Instrumentation', 7], ['Analog & Digital Electronics', 7],
+  ['Power Systems (generation, T&D, cables, faults)', 7], ['Power Electronics & Drives', 5], ['Control Systems', 4], ['Signals, Systems & Communication', 4],
+  ['Fields & Materials', 3], ['Switchgear & Protection', 2], ['Utilization & Safety', 1],
+];
+/* Previous-paper evidence. Counts are questions per topic in the complete 2011 and 2013 papers (100 technical each),
+   questions recalled by candidates from the July 2018 CBT (37 in all), and topics named in the April 2025 analysis. */
+const PYQ_T = [
+  // [topic, group, 2011, 2013, 2018 recalled, 2025 mention]
+  ['Measurements', 'Measurements & Instrumentation', 12, 12, 3, 'Wheatstone bridge'],
+  ['Analog Electronics', 'Analog & Digital Electronics', 7, 8, 5, ''],
+  ['Power Electronics', 'Power Electronics & Drives', 3, 11, 4, 'TRIAC'],
+  ['Signals & Systems', 'Signals & Communication', 1, 12, 2, 'Z-transform'],
+  ['AC Circuits', 'Circuits & Networks', 12, 4, 1, ''],
+  ['Control Systems', 'Control Systems', 1, 13, 2, ''],
+  ['Transformers', 'Electrical Machines', 8, 2, 2, 'auto-transformer'],
+  ['Synchronous Machines', 'Electrical Machines', 7, 4, 2, ''],
+  ['Basic Electrical', 'Circuits & Networks', 8, 0, 2, 'energy in an inductor'],
+  ['Network Theory', 'Circuits & Networks', 4, 5, 1, 'ABCD parameters'],
+  ['DC Machines', 'Electrical Machines', 7, 4, 1, ''],
+  ['Transmission', 'Power Systems', 2, 4, 3, ''],
+  ['EM Fields', 'Fields & Materials', 2, 5, 2, ''],
+  ['Digital Electronics', 'Analog & Digital Electronics', 3, 4, 0, 'EX-OR gate'],
+  ['Cables & Distribution', 'Power Systems', 1, 1, 3, ''],
+  ['Induction Machines', 'Electrical Machines', 4, 1, 1, ''],
+  ['Instrumentation', 'Measurements & Instrumentation', 6, 0, 0, ''],
+  ['Materials', 'Fields & Materials', 1, 0, 1, 'dielectric loss'],
+  ['Communication', 'Signals & Communication', 1, 0, 2, ''],
+  ['Fault Analysis', 'Power Systems', 3, 1, 0, ''],
+  ['Utilization', 'Utilization & Safety', 2, 1, 0, ''],
+  ['Switchgear', 'Switchgear & Protection', 2, 0, 0, ''],
+  ['Protection', 'Switchgear & Protection', 0, 2, 0, ''],
+  ['Load & Tariff', 'Power Systems', 0, 2, 0, ''],
+  ['Stability & HVDC', 'Power Systems', 1, 1, 0, ''],
+  ['Drives', 'Power Electronics & Drives', 0, 2, 0, ''],
+  ['Generation', 'Power Systems', 1, 0, 0, ''],
+  ['Special Machines', 'Electrical Machines', 0, 1, 0, ''],
+  ['Safety & Rules', 'Utilization & Safety', 1, 0, 0, ''],
+].map(([topic, group, a, b, r, m]) => ({ topic, group, a, b, r, m, pts: a + b + 2 * r + (m ? 3 : 0) }))
+  .sort((x, y) => y.pts - x.pts || (y.a + y.b) - (x.a + x.b));
+const PTS = Object.fromEntries(PYQ_T.map((t) => [t.topic, t.pts]));
+const TIERS = [[14, 't1', 'Very high'], [7, 't2', 'High'], [3, 't3', 'Medium'], [0, 't4', 'Low']];
+const tierOf = (pts) => TIERS.find(([min]) => pts >= min);
+const tierChip = (topic) => { if (!(topic in PTS)) return '<span class="muted small">–</span>'; const [, c, l] = tierOf(PTS[topic]); return `<span class="tier ${c}">${l}</span>`; };
+const PYQ_B = [
+  ['Rajasthan GK · 36 questions', [
+    ['Current affairs, schemes, awards and office-holders', '9', 'Rajasthan Ratna, State Finance Commission chair, free-medicine scheme and Harit Rajasthan launch dates (2013); state schemes and the High Court Chief Justice (2018)'],
+    ['History, rulers and founders', '5', 'Rajputana at independence, British-ruled Ajmer (2013); Mota Raja, the last Nawab of Jhunjhunu, the founder of Jhalawar (2021)'],
+    ['Fairs, festivals and folk dances', '5', 'Baneshwar fair, Marwar festival, Mount Abu winter festival, folk festival at Mehrangarh, who performs a folk dance (2013)'],
+    ['Geography: Aravalli, lakes, climate', '5', 'Highest Aravalli peak, saline lake (2013); Pichola and Foy Sagar (2021); rainfall in Jhalawar (2018)'],
+    ['Forts, palaces and heritage sites', '3', 'Bhatner fort river, UNESCO sites, Miyan ka Bada (2021)'],
+    ['Agriculture, minerals and oil', '3', 'Rapeseed-mustard research centre, bajra output, Bhagyam oil field (2013)'],
+    ['Transport and institutions', '3', 'Ghat ki Guni tunnel, Bikaner–Agra highway, Regional Remote Sensing Centre (2013)'],
+    ['Literature and personalities', '1', '"Chetavani ra Chungatya" (2013)'],
+  ]],
+  ['Reasoning · 8 questions', [
+    ['Puzzles: floor and seating arrangement', '3–4', 'one puzzle set carried half the section in 2021'],
+    ['Number series', '2', ''],
+    ['Coding–decoding', '1', ''],
+    ['Also in the official syllabus', '', 'letter series, odd one out, shapes and mirror images, clocks, analytical reasoning'],
+  ]],
+  ['Mathematics · 8 questions', [
+    ['Permutations and combinations', '2', ''],
+    ['Probability', '2', ''],
+    ['Calculus: integration, differential equation', '2', ''],
+    ['Matrix', '1', ''],
+    ['Profit and loss, simplification', '2', 'Class XII level overall'],
+  ]],
+  ['Hindi · 8 questions', [
+    ['अपठित गद्यांश (passage)', '3–4', 'questions on a short passage'],
+    ['वाक्य शुद्धि', '2', ''],
+    ['विलोम, पर्यायवाची', '2', ''],
+    ['संधि, समास, कारक', '', 'named by 2018 candidates'],
+  ]],
+  ['English · 8 questions', [
+    ['Error spotting', '4', ''],
+    ['Sentence rearrangement', '2', ''],
+    ['Vocabulary and grammar', '2', 'synonyms, antonyms, fill in the blanks'],
+  ]],
+  ['GK India, world and science · 12 questions', [
+    ['Science', '2', 'kidney as osmoregulator, Gilbert and the earth as a magnet (2013)'],
+    ['Sports', '2', 'women\'s ODI run record, Pro Kabaddi team owner (2018)'],
+    ['Polity and national schemes', '3', 'minimum age for the Lok Sabha, NIDAAN, National Science Day'],
+    ['World geography', '1', 'capital of New Zealand (2021)'],
+  ]],
+];
+const MUST = [
+  ['Transformers', 'EMF equation (4.44fNΦm), turns ratio, losses, condition for maximum efficiency (Cu loss = core loss), all-day efficiency, OC/SC tests, regulation at lagging/leading pf, parallel-operation conditions, vector groups, autotransformer copper saving, Buchholz relay, cooling.'],
+  ['Induction motors', 'Synchronous speed, slip, rotor frequency (sf), torque–slip curve, maximum torque at s = R₂/X₂, rotor copper loss = s × air-gap power, star-delta starting (⅓ current and torque), speed-control methods, crawling and cogging, single-phase motor types.'],
+  ['DC machines', 'EMF and torque equations, types and characteristics, why a series motor must not start on no load, armature reaction, commutation and interpoles, speed control, three/four-point starters, Swinburne and Hopkinson tests.'],
+  ['Synchronous machines', 'Pitch and distribution factors, EMF/MMF/ZPF regulation, synchronisation conditions, V-curves, synchronous condenser, hunting and damper winding, power–angle relation, short-circuit ratio.'],
+  ['Power systems', 'Load, demand, diversity and plant factors; tariffs; pf correction; string efficiency; sag; corona; Ferranti effect; ABCD constants; SIL; Kelvin\'s law; cable grading; per-unit values; fault MVA; symmetrical components; swing equation and equal-area criterion; HVDC.'],
+  ['Switchgear & protection', 'Arc quenching, RRRV, current chopping, SF₆ and vacuum breakers, fuse terms, relay PSM and TMS, IDMT curves, differential, distance and Buchholz protection, lightning arresters, neutral earthing.'],
+  ['Circuits', 'Thevenin, Norton, superposition and maximum-power-transfer theorems, star-delta conversion, RMS and average values, power triangle, resonance (Q, bandwidth), three-phase power, two-wattmeter method, RL/RC time constants.'],
+  ['Measurements', 'PMMC versus moving-iron instruments, shunts and multipliers, energy meter constant and creep, CT secondary never open-circuited, bridges (Maxwell, Hay, Schering, Wien, Kelvin), megger, CRO, transducers.'],
+  ['Control & electronics', 'Second-order response (ζ, Mp, ts), Routh–Hurwitz, root locus, Bode gain and phase margins, steady-state error by type, diode rectifiers (ripple, efficiency), Zener regulator, op-amp gains, logic gates, K-maps, flip-flops, number systems.'],
+  ['Power electronics', 'SCR turn-on methods, latching and holding current, commutation, dv/dt and di/dt protection, controlled-rectifier output equations, chopper duty cycle, inverters and PWM, cycloconverters, IGBT and MOSFET.'],
+  ['Utilization & safety', 'Illumination laws and units, lamp efficacy, induction and dielectric heating, welding, traction speed–time curves, Faraday\'s laws of electrolysis, earthing practice, CEA safety regulations, energy meters and AT&C losses.'],
+  ['Rajasthan GK', 'The state\'s power sector (RSEB unbundling in 2000, RVUN/RVPN/discoms, Suratgarh, Kota, Rawatbhata, Bhadla), Aravalli and rivers, lakes, soils, wildlife reserves, dynasties and battles, the seven stages of integration, folk deities, fairs, dances, painting schools, Governor, RPSC and Panchayati Raj.'],
+];
+
+/* ---------- Data loading ---------- */
+const DAYS = {};
+// Options that refer to other options ("none of these", "both … and …", error-spotting parts A–D) keep their order.
+const POSITIONAL = /\b(all|none) of (the )?(above|these)\b|\bboth\b.*\band\b|\bneither\b.*\bnor\b|उपर्युक्त|इनमें से/i;
+const keepOrder = (opts) => opts.join('|') === 'A|B|C|D' || opts.some((o) => POSITIONAL.test(String(o)));
+function rng(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function prep(n, raw) {
+  const qs = raw.map((r, i) => ({ s: r[0], topic: r[1], text: r[2], opts: r[3], ans: r[4], ex: r[5], sc: r[6] || '', raw: i }));
+  qs.sort((a, b) => SEC[a.s].i - SEC[b.s].i || a.raw - b.raw);
+  qs.forEach((q) => {
+    const ord = [0, 1, 2, 3];
+    if (!keepOrder(q.opts)) {
+      const r = rng(n * 1000 + q.raw + 7);
+      for (let k = 3; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; }
+    }
+    q.ord = ord; // display position -> original option index
+  });
+  return qs;
+}
+window.D = (n, raw) => { DAYS[n] = prep(n, raw); };
+let STATS = null; // per-day technical topic counts, written by build.js
+window.S = (s) => { STATS = s; };
+const loadScript = (src) => new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = res; s.onerror = () => rej(new Error('missing'));
+  document.head.appendChild(s);
+});
+function loadDay(n) {
+  if (DAYS[n]) return Promise.resolve(DAYS[n]);
+  return loadScript('data/d' + String(n).padStart(2, '0') + '.js').then(() => DAYS[n] || Promise.reject(new Error('empty')));
+}
+const loadStats = () => (STATS ? Promise.resolve(STATS) : loadScript('data/stats.js').then(() => STATS, () => null));
+
+/* ---------- Storage ---------- */
+const KEY = 'avvnl50.v1', CUR = 'avvnl50.cur', LIMIT = 60 * 60;
+const store = { days: {}, neg: 0.25 };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') { store.days = s.days || {}; if (typeof s.neg === 'number') store.neg = s.neg; } } catch (e) { /* storage unavailable */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ignore */ } }
+let cur = null;
+try { cur = JSON.parse(localStorage.getItem(CUR) || 'null'); } catch (e) { cur = null; }
+function saveCur() { try { cur ? localStorage.setItem(CUR, JSON.stringify(cur)) : localStorage.removeItem(CUR); } catch (e) { /* ignore */ } }
+
+function mergeAttempts(a, b) {
+  const m = new Map();
+  [...(a || []), ...(b || [])].forEach((x) => { if (x && x.ts) m.set(x.ts, x); });
+  return [...m.values()].sort((x, y) => x.ts - y.ts).slice(-6);
+}
+let cloud = null;
+async function initCloud() {
+  try {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const uid = await user.id();
+    if (!uid) return;
+    const col = db.collection('data/users/' + uid);
+    const snap = await col.get();
+    const remote = {};
+    snap.docs.forEach((d) => { const m = /^d(\d+)$/.exec(d.id); const b = d.exists && d.data(); if (m && b && Array.isArray(b.attempts)) remote[+m[1]] = b.attempts; });
+    cloud = { col };
+    const all = new Set([...Object.keys(store.days), ...Object.keys(remote)].map(Number));
+    for (const n of all) {
+      const merged = mergeAttempts(store.days[n], remote[n]);
+      store.days[n] = merged;
+      if (!remote[n] || remote[n].length !== merged.length) await pushDay(n);
+    }
+    save();
+    $('#sync').textContent = 'Progress is synced to your claude.ai account.';
+    refresh();
+  } catch (e) { /* stay on device storage */ }
+}
+async function pushDay(n) {
+  if (!cloud) return;
+  try { await cloud.col.doc('d' + n).set({ attempts: store.days[n] || [] }); } catch (e) { /* offline or not permitted */ }
+}
+
+/* ---------- Helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (s) => esc(s).replace(/\n/g, '<br>');
+const pad = (n) => String(n).padStart(2, '0');
+const r2 = (x) => Math.round(x * 100) / 100;
+const mmss = (s) => { s = Math.max(0, Math.round(s)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+const band = (p) => (p >= 80 ? 'good' : p >= 60 ? 'mid' : 'low');
+const L = 'ABCD';
+const fracName = (f) => (f === 0 ? 'none' : f === 0.25 ? '¼' : f === 1 / 3 ? '⅓' : String(f));
+const best = (n) => (store.days[n] || []).reduce((b, a) => (!b || a.score > b.score ? a : b), null);
+const last = (n) => { const a = store.days[n] || []; return a[a.length - 1] || null; };
+const when = (ts) => new Date(ts).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+function score(qs, ans, neg) {
+  const sec = {}, top = {};
+  let sc = 0, c = 0, w = 0, sk = 0, nm = 0;
+  qs.forEach((q, i) => {
+    const m = SEC[q.s].marks, a = ans[i];
+    const S = sec[q.s] || (sec[q.s] = [0, 0, 0, 0]);
+    const tk = q.s === 'T' ? q.topic : SEC[q.s].short;
+    const T = top[tk] || (top[tk] = [0, 0, 0]);
+    if (a == null || a < 0) { sk++; S[2]++; T[2]++; }
+    else if (a === q.ans) { c++; S[0]++; T[0]++; sc += m; S[3] += m; }
+    else { w++; S[1]++; T[1]++; sc -= m * neg; S[3] -= m * neg; nm += m * neg; }
+  });
+  Object.values(sec).forEach((S) => { S[3] = r2(S[3]); });
+  const max = qs.reduce((t, q) => t + SEC[q.s].marks, 0);
+  return { score: r2(sc), max, pct: r2((sc / max) * 100), c, w, sk, negm: r2(nm), sec, top };
+}
+
+/* ---------- Views ---------- */
+let view = 'home';
+function show(v) {
+  view = v;
+  ['home', 'guide', 'rank', 'progress', 'test', 'result', 'review'].forEach((k) => { $('#v-' + k).hidden = k !== v; });
+  document.querySelectorAll('#tabs button').forEach((b) => { if (b.dataset.go === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  $('#tabs').hidden = v === 'test';
+  if (v === 'home') renderHome();
+  if (v === 'rank') renderRank();
+  if (v === 'progress') renderProgress();
+  window.scrollTo(0, 0);
+}
+function refresh() { if (view === 'home') renderHome(); if (view === 'rank') renderRank(); if (view === 'progress') renderProgress(); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button[data-go]'); if (b && view !== 'test') show(b.dataset.go); });
+
+/* ---------- Home ---------- */
+function nextDay() { for (let n = 1; n <= ND; n++) if (!(store.days[n] || []).length) return n; return ND; }
+function summary() {
+  const done = [], bests = [];
+  for (let n = 1; n <= ND; n++) { const b = best(n); if (b) { done.push(n); bests.push(b.pct); } }
+  const avg = bests.length ? r2(bests.reduce((a, b) => a + b, 0) / bests.length) : null;
+  const top = bests.length ? Math.max(...bests) : null;
+  const hit = bests.filter((p) => p >= 80).length;
+  return { done: done.length, avg, top, hit };
+}
+function renderHome() {
+  const n = nextDay(), [t, r] = PLAN[n - 1], s = summary();
+  const k = kind(n), z = size(n);
+  $('#next').innerHTML = `
+    <p class="eyebrow">${s.done ? 'Up next' : 'Start here'} · Day ${pad(n)} of ${ND}</p>
+    <h2>${esc(t)}</h2>
+    <p class="sub">Part B focus: Rajasthan · ${esc(r)}${k ? ' · ' + KIND[k][2] : ''}</p>
+    <div class="split"><span>Technical ${30 * z} × 2</span><span>Reasoning ${4 * z}</span><span>Rajasthan GK ${18 * z}</span><span>GK & Science ${6 * z}</span><span>Hindi ${4 * z}</span><span>English ${4 * z}</span><span>Maths ${4 * z}</span></div>
+    <div class="row"><button class="btn primary" data-start="${n}" data-mode="exam">Start exam mode · ${60 * z} min</button><button class="btn" data-start="${n}" data-mode="practice">Practice mode</button><button class="btn ghost" data-open="${n}">Paper details</button></div>`;
+  $('#stats').innerHTML = `
+    <div class="stat"><b>${s.done}<small class="muted" style="font-size:1rem"> / ${ND}</small></b><span>Papers attempted</span></div>
+    <div class="stat"><b>${s.avg == null ? '–' : s.avg + '%'}</b><span>Average of best scores</span></div>
+    <div class="stat"><b>${s.top == null ? '–' : s.top + '%'}</b><span>Highest score</span></div>
+    <div class="stat"><b>${s.hit}</b><span>Papers at 80% or more</span></div>`;
+  if (ND > 50) {
+    $('#boardh').textContent = `The 50-day plan + ${ND - 50} bonus papers`;
+    $('#boardp').textContent = 'Day papers are half-length copies of the real CBT: 70 questions, 100 marks, 60 minutes, so your marks out of 100 are your percentage. Days 51–58 cover what previous papers asked but the plan covered thinly; Days 59–60 are full length: 140 questions, 200 marks, 120 minutes.';
+  }
+  $('#board').innerHTML = PLAN.map(([tt, rr], i) => {
+    const d = i + 1, b = best(d), kk = kind(d);
+    const tag = kk ? `<span class="tag ${KIND[kk][0]}">${KIND[kk][1]}</span>` : '';
+    const sc = b ? `<span class="score ${band(b.pct)}">${b.pct}%</span>` : '';
+    return `<button class="tile" data-open="${d}" aria-label="Day ${d}: ${esc(tt)}${b ? ', best ' + b.pct + '%' : ''}">
+      <span class="d"><span>DAY ${pad(d)}</span>${tag || sc}</span>
+      <span class="t">${esc(tt)}</span><span class="r">Rajasthan · ${esc(rr)}</span>
+      ${tag && sc ? sc : ''}
+      <span class="bar">${b ? `<i class="fill-${band(b.pct)}" style="width:${Math.max(2, Math.min(100, b.pct))}%"></i>` : ''}</span></button>`;
+  }).join('');
+  const res = $('#resume');
+  if (cur && PLAN[cur.day - 1]) {
+    const left = cur.limit ? Math.max(0, cur.limit - cur.used) : null;
+    const answered = cur.ans.filter((a) => a >= 0).length;
+    res.hidden = false;
+    res.innerHTML = `<p><b>Unfinished: Day ${pad(cur.day)}</b> (${cur.mode === 'exam' ? 'exam' : 'practice'} mode) · ${answered} of ${cur.ans.length} answered${left != null ? ' · ' + mmss(left) + ' left on the clock' : ''}.</p>
+      <button class="btn primary" id="resumeBtn">Resume</button><button class="btn ghost" id="discardBtn">Discard</button>`;
+    $('#resumeBtn').onclick = () => resume();
+    $('#discardBtn').onclick = () => { cur = null; saveCur(); renderHome(); };
+  } else res.hidden = true;
+}
+document.addEventListener('click', (e) => {
+  const st = e.target.closest('[data-start]');
+  if (st) { startTest(+st.dataset.start, st.dataset.mode); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) openDay(+op.dataset.open);
+});
+
+/* ---------- Day dialog ---------- */
+const dlg = $('#dlg');
+function openDialog(html) { $('#dlgbody').innerHTML = html; if (!dlg.open) dlg.showModal(); }
+function closeDialog() { if (dlg.open) dlg.close(); }
+dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) closeDialog(); });
+function openDay(n) {
+  const [t, r] = PLAN[n - 1], att = store.days[n] || [], b = best(n);
+  openDialog(`
+    <p class="eyebrow">Day ${pad(n)} of ${ND}${kind(n) ? ' · ' + KIND[kind(n)][2] : ''}</p>
+    <h3>${esc(t)}</h3>
+    <p class="muted">Part B Rajasthan focus: ${esc(r)}. ${paperLine(n)} in exam mode.</p>
+    ${b ? `<p>Best: <b class="${band(b.pct)}">${b.pct}%</b> · Attempts: ${att.length} · Last: ${last(n).pct}% on ${when(last(n).ts)}</p>` : '<p class="muted">Not attempted yet.</p>'}
+    <label class="field" for="negsel">Negative marking for wrong answers
+      <select id="negsel">
+        <option value="0.25"${store.neg === 0.25 ? ' selected' : ''}>¼ of the question's marks (−0.5 Technical, −0.25 others)</option>
+        <option value="0.3333333333333333"${Math.abs(store.neg - 1 / 3) < 1e-9 ? ' selected' : ''}>⅓ of the question's marks</option>
+        <option value="0"${store.neg === 0 ? ' selected' : ''}>No negative marking</option>
+      </select></label>
+    <div class="row">
+      <button class="btn primary" data-start="${n}" data-mode="exam">Start exam mode</button>
+      <button class="btn" data-start="${n}" data-mode="practice">Practice mode</button>
+      <button class="btn ghost" id="studyBtn">Read all solutions</button>
+      ${att.length ? '<button class="btn ghost" id="lastBtn">Last result</button>' : ''}
+      <button class="btn ghost" data-close>Close</button>
+    </div>
+    <p class="small muted" id="dlgmsg"></p>`);
+  $('#negsel').onchange = (e) => { store.neg = +e.target.value; save(); };
+  $('#studyBtn').onclick = async () => { try { await loadDay(n); closeDialog(); renderReview(n, null, 'all'); } catch (e) { $('#dlgmsg').textContent = 'This paper could not be loaded. Check that the data folder sits next to this page.'; } };
+  if (att.length) $('#lastBtn').onclick = async () => { try { await loadDay(n); closeDialog(); renderResult(n, last(n)); } catch (e) { $('#dlgmsg').textContent = 'This paper could not be loaded.'; } };
+}
+
+/* ---------- Test ---------- */
+let qs = [], tick = null;
+async function startTest(n, mode) {
+  try { qs = await loadDay(n); } catch (e) { openDialog(`<h3>Paper not found</h3><p class="muted">Day ${n} could not be loaded. Keep the data folder next to this page.</p><div class="row"><button class="btn" data-close>Close</button></div>`); return; }
+  closeDialog();
+  const N = qs.length;
+  cur = { day: n, mode, i: 0, ans: Array(N).fill(-1), mk: Array(N).fill(false), seen: Array(N).fill(false), lock: Array(N).fill(false), used: 0, limit: mode === 'exam' ? LIMIT * size(n) : 0, neg: store.neg };
+  cur.seen[0] = true;
+  saveCur();
+  enterTest();
+}
+async function resume() {
+  try { qs = await loadDay(cur.day); } catch (e) { cur = null; saveCur(); renderHome(); return; }
+  if (cur.ans.length !== qs.length || typeof cur.used !== 'number') { cur = null; saveCur(); renderHome(); return; }
+  enterTest();
+}
+function enterTest() {
+  show('test');
+  const [t] = PLAN[cur.day - 1];
+  $('#ttitle').textContent = `Day ${pad(cur.day)} · ${t}`;
+  $('#tmode').textContent = cur.mode === 'exam' ? `Exam mode · negative marking ${fracName(cur.neg)}` : `Practice mode · answers shown as you go · negative marking ${fracName(cur.neg)}`;
+  clearInterval(tick);
+  lastTick = Date.now();
+  tick = setInterval(updTimer, 1000);
+  updTimer();
+  renderQ();
+}
+// The clock runs only while a test is open on screen, so closing the page pauses it.
+let lastTick = 0;
+function updTimer() {
+  if (!cur) return;
+  const now = Date.now();
+  cur.used += Math.max(0, (now - lastTick) / 1000);
+  lastTick = now;
+  if (Math.round(cur.used) % 5 === 0) saveCur();
+  const el = $('#timer');
+  if (cur.limit) {
+    const left = cur.limit - cur.used;
+    el.textContent = mmss(left);
+    el.classList.toggle('warn', left <= 300);
+    if (left <= 0) finish(true);
+  } else {
+    el.textContent = mmss(cur.used);
+  }
+}
+function secRange(k) { const idx = qs.map((q, i) => (q.s === k ? i : -1)).filter((i) => i >= 0); return [idx[0], idx[idx.length - 1]]; }
+function renderQ() {
+  const i = cur.i, q = qs[i], S = SEC[q.s], a = cur.ans[i], locked = cur.mode === 'practice' && cur.lock[i];
+  cur.seen[i] = true;
+  const negv = r2(S.marks * cur.neg);
+  const secs = SECS.filter((s) => qs.some((x) => x.s === s.k));
+  $('#qcard').innerHTML = `
+    <div class="secnav">${secs.map((s) => { const [f] = secRange(s.k); return `<button data-jump="${f}" class="${s.k === q.s ? 'on' : ''}">${esc(s.short)}</button>`; }).join('')}</div>
+    <div class="qhead"><span class="qno">Q${i + 1}</span><span>${esc(S.name)} · ${esc(q.topic)}</span><span class="mk">+${S.marks}${negv ? ' / −' + negv : ''}</span></div>
+    <p class="qtext">${fmt(q.text)}</p>
+    <div class="opts" role="group" aria-label="Options">${q.ord.map((o, p) => {
+      let cls = 'opt';
+      if (locked) { if (o === q.ans) cls += ' right'; else if (o === a) cls += ' wrong'; }
+      else if (o === a) cls += ' sel';
+      return `<button class="${cls}" data-opt="${o}" aria-pressed="${o === a}" ${locked ? 'disabled' : ''}><span class="ol">${L[p]}</span><span>${fmt(q.opts[o])}</span></button>`;
+    }).join('')}</div>
+    ${locked ? explainHTML(q, a) : ''}
+    <div class="qfoot">
+      <div class="row"><button class="btn" data-nav="-1" ${i === 0 ? 'disabled' : ''}>← Previous</button><button class="btn ghost" id="clr" ${a < 0 || locked ? 'disabled' : ''}>Clear response</button></div>
+      <div class="row"><button class="btn" id="mark">${cur.mk[i] ? 'Unmark' : 'Mark for review'}</button><button class="btn primary" data-nav="1">${i === qs.length - 1 ? 'Finish' : 'Save & next →'}</button></div>
+    </div>`;
+  renderPalette();
+  saveCur();
+}
+function explainHTML(q, a) {
+  const ok = a === q.ans, p = q.ord.indexOf(q.ans);
+  return `<div class="explain" aria-live="polite">
+    <p class="verdict ${ok ? 'good' : a < 0 ? '' : 'low'}">${ok ? 'Correct.' : a < 0 ? 'Not answered.' : 'Incorrect.'} Answer: ${L[p]} · ${fmt(q.opts[q.ans])}</p>
+    <div class="box ex"><b>Explanation</b>${fmt(q.ex)}</div>
+    ${q.sc ? `<div class="box sc"><b>Shortcut</b>${fmt(q.sc)}</div>` : ''}</div>`;
+}
+function renderPalette() {
+  const answered = cur.ans.filter((a) => a >= 0).length;
+  $('#palcount').textContent = `${answered} of ${qs.length} answered`;
+  const groups = SECS.filter((s) => qs.some((x) => x.s === s.k));
+  $('#palette').innerHTML = groups.map((s) => `<div class="pal-group"><h4>${esc(s.short)}</h4><div class="pal">${qs.map((q, i) => {
+    if (q.s !== s.k) return '';
+    let c = '';
+    if (cur.mode === 'practice' && cur.lock[i]) c = cur.ans[i] === q.ans ? 'rt' : 'wr';
+    else if (cur.mk[i]) c = 'mk' + (cur.ans[i] >= 0 ? ' ans' : '');
+    else if (cur.ans[i] >= 0) c = 'ans';
+    else if (cur.seen[i]) c = 'seen';
+    if (i === cur.i) c += ' cur';
+    return `<button class="${c}" data-jump="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`;
+  }).join('')}</div></div>`).join('');
+}
+function go(i) { if (i < 0 || i >= qs.length) return; cur.i = i; renderQ(); $('#qcard').scrollIntoView({ block: 'nearest' }); }
+function choose(o) {
+  const i = cur.i;
+  if (cur.mode === 'practice' && cur.lock[i]) return;
+  cur.ans[i] = o;
+  if (cur.mode === 'practice') cur.lock[i] = true;
+  renderQ();
+}
+$('#v-test').addEventListener('click', (e) => {
+  const t = e.target;
+  const op = t.closest('[data-opt]'); if (op && !op.disabled) { choose(+op.dataset.opt); return; }
+  const j = t.closest('[data-jump]'); if (j) { go(+j.dataset.jump); return; }
+  const nv = t.closest('[data-nav]');
+  if (nv) { const d = +nv.dataset.nav; if (d > 0 && cur.i === qs.length - 1) confirmSubmit(); else go(cur.i + d); return; }
+  if (t.closest('#clr')) { cur.ans[cur.i] = -1; renderQ(); return; }
+  if (t.closest('#mark')) { cur.mk[cur.i] = !cur.mk[cur.i]; if (cur.mk[cur.i] && cur.i < qs.length - 1) go(cur.i + 1); else renderQ(); return; }
+  if (t.closest('#paltoggle')) { const s = $('#side'); const c = s.classList.toggle('collapsed'); t.closest('#paltoggle').setAttribute('aria-expanded', String(!c)); t.closest('#paltoggle').textContent = c ? 'Show question palette' : 'Hide question palette'; }
+});
+$('#submit').onclick = () => confirmSubmit();
+$('#quit').onclick = () => { updTimer(); clearInterval(tick); saveCur(); show('home'); };
+function confirmSubmit() {
+  const un = cur.ans.filter((a) => a < 0).length, mk = cur.mk.filter(Boolean).length;
+  openDialog(`<h3>Submit Day ${pad(cur.day)}?</h3>
+    <p>${qs.length - un} answered · ${un} not answered · ${mk} marked for review.</p>
+    <p class="muted small">After submitting you will see your score, section-wise analysis and full solutions.</p>
+    <div class="row"><button class="btn primary" id="doSubmit">Submit paper</button><button class="btn" data-close>Keep working</button></div>`);
+  $('#doSubmit').onclick = () => { closeDialog(); finish(false); };
+}
+function finish(timeUp) {
+  if (!cur) return;
+  clearInterval(tick);
+  const n = cur.day, sc = score(qs, cur.ans, cur.neg);
+  const att = { ts: Date.now(), mode: cur.mode, dur: Math.round(Math.min(cur.used, cur.limit || Infinity)), ans: cur.ans.slice(), mk: cur.mk.map((x) => (x ? 1 : 0)), neg: cur.neg, timeUp: !!timeUp, ...sc };
+  store.days[n] = mergeAttempts(store.days[n], [att]);
+  save();
+  pushDay(n);
+  cur = null; saveCur();
+  renderResult(n, att);
+}
+document.addEventListener('keydown', (e) => {
+  if (view !== 'test' || dlg.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('input,select,textarea')) return;
+  const k = e.key.toLowerCase();
+  const idx = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+  if (idx >= 0 && k.length === 1) { const o = qs[cur.i].ord[idx]; if (o != null) choose(o); }
+  else if (e.key === 'ArrowRight') go(cur.i + 1);
+  else if (e.key === 'ArrowLeft') go(cur.i - 1);
+});
+
+/* ---------- Result ---------- */
+function renderResult(n, att) {
+  show('result');
+  const [t] = PLAN[n - 1], p = att.pct;
+  const rows = SECS.filter((s) => att.sec[s.k]).map((s) => {
+    const [c, w, sk, m] = att.sec[s.k], tot = c + w + sk, acc = c + w ? Math.round((c / (c + w)) * 100) : 0;
+    return `<tr><td>${esc(s.name)}</td><td class="n">${tot}</td><td class="n">${c}</td><td class="n">${w}</td><td class="n">${sk}</td><td class="n">${m} / ${tot * s.marks}</td><td class="n">${c + w ? acc + '%' : '–'}</td></tr>`;
+  }).join('');
+  const tops = Object.entries(att.top).filter(([, v]) => v[1] + v[2] > 0).sort((a, b) => (b[1][1] + b[1][2]) - (a[1][1] + a[1][2])).slice(0, 6);
+  $('#v-result').innerHTML = `
+    <div class="res-top">
+      <div class="panel">
+        <p class="eyebrow">Day ${pad(n)} result · ${att.mode === 'exam' ? 'exam mode' : 'practice mode'}${att.timeUp ? ' · time ran out' : ''}</p>
+        <h2 style="margin:6px 0 14px">${esc(t)}</h2>
+        <div class="big num">${att.score}<small> / ${att.max}</small></div>
+        <div class="meter" role="img" aria-label="${p}% against the 80% target"><i class="fill-${band(p)}" style="width:${Math.max(0, Math.min(100, p))}%"></i><u style="left:80%"></u></div>
+        <div class="meter-scale"><span>0%</span><span>Target 80%</span><span>100%</span></div>
+        <p style="margin-top:12px" class="${band(p)}"><b>${p}%</b> · ${p >= 80 ? 'On target. Review the questions you got wrong and move on.' : p >= 60 ? 'Close. Study every solution, then retake this paper in three days.' : 'Below 60%. Revise this topic from your notes, read all solutions, and retake tomorrow.'}</p>
+        <div class="kv">
+          <div><span>Right</span><b class="good">${att.c}</b></div>
+          <div><span>Wrong</span><b class="low">${att.w}</b></div>
+          <div><span>Skipped</span><b>${att.sk}</b></div>
+          <div><span>Negative marks</span><b>−${att.negm}</b></div>
+          <div><span>Time used</span><b class="num">${mmss(att.dur)}</b></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Section-wise</h3>
+        <div class="tbl"><table><thead><tr><th>Section</th><th class="n">Qs</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Skip</th><th class="n">Marks</th><th class="n">Acc.</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${tops.length ? `<h3 style="margin-top:18px">Where you lost marks</h3><ul class="small" style="margin:8px 0 0;padding-left:18px">${tops.map(([k, v]) => `<li>${esc(k)}: ${v[1]} wrong, ${v[2]} skipped</li>`).join('')}</ul>` : ''}
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="rvAll">Review all solutions</button>
+      <button class="btn" id="rvBad">Only wrong &amp; skipped</button>
+      <button class="btn" data-start="${n}" data-mode="exam">Retake</button>
+      ${n < ND ? `<button class="btn ghost" data-open="${n + 1}">Next: Day ${pad(n + 1)}</button>` : ''}
+      <button class="btn ghost" id="toHome">All papers</button>
+    </div>`;
+  $('#rvAll').onclick = () => renderReview(n, att, 'all');
+  $('#rvBad').onclick = () => renderReview(n, att, 'bad');
+  $('#toHome').onclick = () => show('home');
+}
+
+/* ---------- Review ---------- */
+function renderReview(n, att, filter, sec) {
+  show('review');
+  const qsd = DAYS[n], [t] = PLAN[n - 1];
+  const st = (i) => { if (!att) return 'study'; const a = att.ans[i]; return a == null || a < 0 ? 'skip' : a === qsd[i].ans ? 'ok' : 'bad'; };
+  const F = att ? [['all', 'All'], ['bad', 'Wrong & skipped'], ['wrong', 'Wrong'], ['skip', 'Skipped'], ['ok', 'Right'], ['marked', 'Marked']] : [['all', 'All']];
+  const keep = (i) => {
+    const s = st(i);
+    if (sec && qsd[i].s !== sec) return false;
+    return filter === 'all' || (filter === 'bad' && (s === 'bad' || s === 'skip')) || (filter === 'wrong' && s === 'bad') || (filter === 'skip' && s === 'skip') || (filter === 'ok' && s === 'ok') || (filter === 'marked' && att && att.mk && att.mk[i]);
+  };
+  const list = qsd.map((q, i) => (keep(i) ? i : -1)).filter((i) => i >= 0);
+  const secs = SECS.filter((s) => qsd.some((q) => q.s === s.k));
+  $('#v-review').innerHTML = `
+    <div class="panel" style="display:grid;gap:12px">
+      <p class="eyebrow">Day ${pad(n)} · ${att ? 'solutions for your attempt on ' + when(att.ts) : 'answer key with explanations'}</p>
+      <h2>${esc(t)}</h2>
+      <div class="filters">${F.map(([k, l]) => `<button data-f="${k}" class="${k === filter ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="filters"><button data-s="" class="${!sec ? 'on' : ''}">All sections</button>${secs.map((s) => `<button data-s="${s.k}" class="${sec === s.k ? 'on' : ''}">${esc(s.short)}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost" id="rvBack">${att ? 'Back to result' : 'All papers'}</button><span class="small muted">${list.length} question${list.length === 1 ? '' : 's'} shown</span></div>
+    </div>
+    <div class="rlist">${list.map((i) => {
+      const q = qsd[i], s = st(i), a = att ? att.ans[i] : -1, S = SEC[q.s];
+      const chip = s === 'ok' ? '<span class="chip ok">RIGHT +' + S.marks + '</span>' : s === 'bad' ? '<span class="chip bad">WRONG −' + r2(S.marks * att.neg) + '</span>' : s === 'skip' ? '<span class="chip skip">SKIPPED</span>' : '';
+      return `<article class="rv ${s}">
+        <div class="qhead"><span class="qno">Q${i + 1}</span><span>${esc(S.name)} · ${esc(q.topic)}</span>${chip}</div>
+        <p class="qtext">${fmt(q.text)}</p>
+        <ol class="ropts">${q.ord.map((o, p) => `<li class="${o === q.ans ? 'right' : o === a ? 'wrong' : ''}"><span class="ol">${L[p]}</span><span>${fmt(q.opts[o])}</span><em>${o === q.ans ? 'ANSWER' : o === a ? 'YOUR PICK' : ''}</em></li>`).join('')}</ol>
+        <div class="box ex"><b>Explanation</b>${fmt(q.ex)}</div>
+        ${q.sc ? `<div class="box sc"><b>Shortcut</b>${fmt(q.sc)}</div>` : ''}
+      </article>`;
+    }).join('') || '<p class="panel muted">No questions match this filter.</p>'}</div>`;
+  $('#v-review').querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => renderReview(n, att, b.dataset.f, sec); });
+  $('#v-review').querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => renderReview(n, att, filter, b.dataset.s || undefined); });
+  $('#rvBack').onclick = () => (att ? renderResult(n, att) : show('home'));
+}
+
+/* ---------- Progress ---------- */
+// Right/wrong/skipped per topic, summed over the latest attempt of every paper.
+function topicAgg() {
+  const agg = {};
+  for (let n = 1; n <= ND; n++) { const l = last(n); if (!l) continue; Object.entries(l.top).forEach(([k, v]) => { const A = agg[k] || (agg[k] = [0, 0, 0]); A[0] += v[0]; A[1] += v[1]; A[2] += v[2]; }); }
+  return agg;
+}
+const tip = $('#tip');
+function showTip(e, text) { tip.textContent = text; tip.hidden = false; const r = e.target.getBoundingClientRect(); tip.style.left = Math.min(window.innerWidth - 250, Math.max(8, r.left - 40)) + 'px'; tip.style.top = Math.max(8, r.top - 44) + 'px'; }
+function renderProgress() {
+  const s = summary();
+  let tot = 0, time = 0;
+  Object.values(store.days).forEach((a) => { tot += a.length; a.forEach((x) => { time += x.dur || 0; }); });
+  $('#pstats').innerHTML = `
+    <div class="stat"><b>${s.done} / ${ND}</b><span>Papers attempted</span></div>
+    <div class="stat"><b>${s.avg == null ? '–' : s.avg + '%'}</b><span>Average of best scores</span></div>
+    <div class="stat"><b>${s.hit}</b><span>Papers at 80% or more</span></div>
+    <div class="stat"><b>${tot}</b><span>Total attempts</span></div>
+    <div class="stat"><b>${Math.round(time / 3600 * 10) / 10} h</b><span>Time spent on tests</span></div>`;
+  const ticks = [0, 20, 40, 60, 80, 100];
+  $('#chart').innerHTML = `
+    <div class="yax">${ticks.map((v) => `<span style="bottom:${v}%">${v}</span>`).join('')}</div>
+    <div class="plot">${ticks.filter((v) => v && v !== 80).map((v) => `<div class="gl" style="bottom:${v}%"></div>`).join('')}
+      <div class="tg" style="bottom:80%"><span>target 80%</span></div>
+      <div class="cols" style="grid-template-columns:repeat(${ND},minmax(0,1fr))">${PLAN.map((_, i) => { const b = best(i + 1); const h = b ? Math.max(1, Math.min(100, b.pct)) : 0; return `<button data-d="${i + 1}" aria-label="Day ${i + 1}: ${b ? 'best ' + b.pct + '%' : 'not attempted'}">${b ? `<i style="height:${h}%"></i>` : ''}</button>`; }).join('')}</div>
+    </div>
+    <div class="xax" style="grid-template-columns:repeat(${ND},minmax(0,1fr))">${PLAN.map((_, i) => `<span>${i + 1}</span>`).join('')}</div>`;
+  $('#chart').querySelectorAll('.cols button').forEach((b) => {
+    const d = +b.dataset.d, bb = best(d), ll = last(d);
+    const txt = `Day ${d} · ${PLAN[d - 1][0]} · ${bb ? 'best ' + bb.pct + '%, last ' + ll.pct + '%' : 'not attempted'}`;
+    b.onmouseenter = b.onfocus = (e) => showTip(e, txt);
+    b.onmouseleave = b.onblur = () => { tip.hidden = true; };
+    b.onclick = () => openDay(d);
+  });
+  const rows = Object.entries(topicAgg()).map(([k, v]) => ({ k, c: v[0], w: v[1], sk: v[2], n: v[0] + v[1] + v[2], m: Math.round((v[0] / (v[0] + v[1] + v[2] || 1)) * 100) })).sort((a, b) => a.m - b.m || b.n - a.n);
+  $('#topics').innerHTML = rows.length ? rows.map((r) => `<tr><td>${esc(r.k)}</td><td>${tierChip(r.k)}</td><td class="n">${r.n}</td><td class="n">${r.c}</td><td class="n">${r.w}</td><td class="n">${r.sk}</td><td><div class="row" style="flex-wrap:nowrap;gap:8px"><div class="mbar" style="flex:1"><i class="fill-${band(r.m)}" style="width:${r.m}%"></i></div><span class="mono small">${r.m}%</span></div></td></tr>`).join('') : '<tr><td colspan="7" class="muted">Take your first paper to see topic-wise mastery here.</td></tr>';
+  const hist = [];
+  Object.entries(store.days).forEach(([n, a]) => a.forEach((x) => hist.push([+n, x])));
+  hist.sort((a, b) => b[1].ts - a[1].ts);
+  $('#hist').innerHTML = hist.length ? hist.slice(0, 60).map(([n, x]) => `<tr><td class="n">${n}</td><td>${when(x.ts)}</td><td>${x.mode === 'exam' ? 'Exam' : 'Practice'}</td><td class="n"><span class="${band(x.pct)}">${x.score} (${x.pct}%)</span></td><td class="n">${x.c}</td><td class="n">${x.w}</td><td class="n">${mmss(x.dur)}</td><td><button class="btn ghost small" data-res="${n}:${x.ts}">Open</button></td></tr>`).join('') : '<tr><td colspan="8" class="muted">No attempts yet.</td></tr>';
+  $('#hist').querySelectorAll('[data-res]').forEach((b) => { b.onclick = async () => { const [n, ts] = b.dataset.res.split(':').map(Number); const x = (store.days[n] || []).find((y) => y.ts === ts); try { await loadDay(n); renderResult(n, x); } catch (e) { /* missing data */ } }; });
+}
+let resetArmed = false;
+$('#reset').onclick = async () => {
+  if (!resetArmed) { resetArmed = true; $('#reset').textContent = 'Click again to erase everything'; $('#resetmsg').textContent = 'This deletes all scores on this device and in your account.'; return; }
+  resetArmed = false;
+  const days = Object.keys(store.days);
+  store.days = {}; save(); cur = null; saveCur();
+  if (cloud) for (const n of days) { try { await cloud.col.doc('d' + n).delete(); } catch (e) { /* ignore */ } }
+  $('#reset').textContent = 'Erase all progress'; $('#resetmsg').textContent = 'All progress erased.';
+  renderProgress();
+};
+
+/* ---------- Topic ranking ---------- */
+async function renderRank() {
+  const st = await loadStats();
+  const inSeries = {}, mainDays = {};
+  if (st) Object.entries(st).forEach(([n, t]) => Object.entries(t).forEach(([k, v]) => {
+    inSeries[k] = (inSeries[k] || 0) + v;
+    if (v >= 8 && +n <= ND) (mainDays[k] = mainDays[k] || []).push(+n);
+  }));
+  const agg = topicAgg(), maxPts = PYQ_T[0].pts;
+  $('#rankT').innerHTML = PYQ_T.map((t, i) => {
+    const a = agg[t.topic], acc = a ? Math.round((a[0] / (a[0] + a[1] + a[2] || 1)) * 100) : null;
+    const days = (mainDays[t.topic] || []).sort((x, y) => x - y);
+    return `<tr><td class="n mono">${i + 1}</td><td>${esc(t.topic)}</td><td class="n">${t.a}</td><td class="n">${t.b}</td><td class="n">${t.r}</td><td class="small">${t.m ? esc(t.m) : '–'}</td>
+      <td><span class="ptsbar"><b><i style="width:${(t.pts / maxPts) * 100}%"></i></b><span class="mono small">${t.pts}</span></span></td>
+      <td>${tierChip(t.topic)}</td><td class="n">${st ? inSeries[t.topic] || 0 : '–'}</td>
+      <td>${acc == null ? '<span class="muted small">not yet</span>' : `<span class="mono small ${band(acc)}">${acc}%</span>`}</td>
+      <td><span class="daychips">${days.map((d) => `<button data-open="${d}" aria-label="Open Day ${d}">${d}</button>`).join('')}</span></td></tr>`;
+  }).join('');
+  const G = {};
+  PYQ_T.forEach((t) => { G[t.group] = (G[t.group] || 0) + t.pts; });
+  const gs = Object.entries(G).sort((a, b) => b[1] - a[1]), tot = gs.reduce((s, g) => s + g[1], 0);
+  $('#rankG').innerHTML = gs.map(([g, p]) => `<div class="hb"><span>${esc(g)}</span><span class="track"><i style="width:${(p / gs[0][1]) * 100}%"></i></span><span class="val">${Math.round((p / tot) * 100)}% · ≈${Math.round((p / tot) * 60)} Q</span></div>`).join('');
+  $('#rankB').innerHTML = PYQ_B.map(([h, items]) => `<div><h4>${esc(h)}</h4><ol class="olr">${items.map(([k, n, ex]) => `<li><b>${esc(k)}</b>${n ? ` · <span class="mono">${esc(n)}</span>` : ''}${ex ? `<br><span>${esc(ex)}</span>` : ''}</li>`).join('')}</ol></div>`).join('');
+  if (!st) { $('#fast').innerHTML = '<p class="muted small">Paper statistics could not be loaded. Keep the data folder next to this page.</p>'; return; }
+  // A topic paper's value = average points of the topics its technical questions test.
+  const value = (n) => { let s = 0, c = 0; Object.entries(st[n] || {}).forEach(([k, v]) => { s += (PTS[k] || 0) * v; c += v; }); return c ? s / c : 0; };
+  const all = PLAN.map((_, i) => i + 1);
+  const order = all.filter((n) => !kind(n) || kind(n) === 'gap').sort((a, b) => value(b) - value(a)).slice(0, 15);
+  const mocks = all.filter((n) => kind(n) === 'full' || n === 50);
+  $('#fast').innerHTML = `<ol class="olr">${order.map((n) => `<li><button class="btn ghost" data-open="${n}" style="padding:1px 8px">Day ${pad(n)}</button> ${esc(PLAN[n - 1][0])}</li>`).join('')}</ol>
+    <p class="small muted" style="margin-top:10px">Then the mocks: ${mocks.map((n) => `Day ${pad(n)}`).join(', ')}. Take the rest of the series as time allows.</p>`;
+}
+
+/* ---------- Guide (static parts built from data) ---------- */
+const wmax = Math.max(...WEIGHT.map((w) => w[1]));
+$('#wbars').innerHTML = WEIGHT.map(([k, v]) => `<div class="hb"><span>${esc(k)}</span><span class="track"><i style="width:${(v / wmax) * 100}%"></i></span><span class="val">${v} Q · ${Math.round((v / 60) * 100)}%</span></div>`).join('');
+$('#must').innerHTML = MUST.map(([k, v]) => `<div><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join('');
+$('#plan').innerHTML = PLAN.map(([t, r], i) => `<tr><td class="n mono">${pad(i + 1)}</td><td>${esc(t)}</td><td>${esc(r)}</td></tr>`).join('');
+
+show('home');
+initCloud();
+})();
+</script>
+
+</body>
+</html>
