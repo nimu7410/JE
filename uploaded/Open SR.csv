@@ -1,0 +1,57 @@
+Key,Project,Issue Type,Summary,Created (YYYY-MM-DD HH:MM),Assignee,Status,Hours Open (1 decimal place),Age Bucket,Team
+EWATCH-964,EWATCH,[System] Service request,"Lumax @ Meter Reading Discrepancy & Gateway Data Error @ Lokesh",2026-05-12 17:25,Raj kumar,In Progress,5383.3,D. >500 hrs,Field Services
+LH-110829,LH,Service Request,HCG SKN @ Sim Activation SKN 5000 @ Ankit,2026-09-04 10:54,Ankit Chaplot,Waiting for Customer,2629.8,D. >500 hrs,Liberty
+EWATCH-1162,EWATCH,[System] Service request,AJANTA SHOES PVT LTD @ Issues with My eWatch online Daily Report @ Chitranshu,2026-09-10 20:52,Eshani Mundra,In Progress,2475.8,D. >500 hrs,Data Services
+EWATCH-1164,EWATCH,[System] Service request,CHLORIDE METALS LIMITED @ Daily Report Issue - Request for Permanent Solution @ Chitranshu,2026-09-12 18:18,Eshani Mundra,In Progress,2429.9,D. >500 hrs,Data Services
+EWATCH-1195,EWATCH,[System] Service request,NIF ISPAT PVT LTD @Daily report issue @Chitranshu,2026-10-15 18:19,Eshani Mundra,In Progress,1637.9,D. >500 hrs,Data Services
+EWATCH-1208,EWATCH,[System] Service request,Issue with Network Connectivity and Commissioning Process in the e-Watch Online Gateway,2026-10-26 12:36,Chitranshu Bansal,In Progress,1380.1,D. >500 hrs,Data Services
+LS-11373,LS,Service Request,"FYA: Assisted Living Alarm Id: 64670  Installation Id: 151 - Alert/Notification [no-reply] @ BCC",2026-11-18 04:33,BCC,In Progress,836.1,D. >500 hrs,Liberty
+LH-113748,LH,Service Request,New Delhi Railway Station @ Urgent Request for SIM Card Activation – Liberty 200 & Liberty 500 Smart Meters | New Delhi Railway Station @ rishipal,2026-12-07 15:29,Rishipal,In Progress,369.2,C. >100 & <=500 hrs,Field Services
+EWATCH-1236,EWATCH,[System] Service request,Innternal @ Request for changing calculation methodology of PF and LF in MyeWatch Online for West Benagal @ Chitranshu,2026-12-09 16:01,Chitranshu Bansal,In Progress,320.7,C. >100 & <=500 hrs,Data Services
+LH-113852,LH,Service Request,HCG @ communication date of meter @ Rajyavardhan,2026-12-09 18:35,DevOps.Deployment,Waiting for Stakeholders,318.1,C. >100 & <=500 hrs,Liberty
+LH-113896,LH,Service Request,Kanpur Electricity supply company limited @ Facing problem @ Ankit ,2026-12-10 21:51,Ankit Chaplot,Waiting for Customer,290.8,C. >100 & <=500 hrs,Liberty
+LH-113923,LH,Service Request,RAJAPUSHPA CANNON DALE OWNERS ASSOCIATION @ Request for Meter Linking & SIM Activation – RAJAPUSHPA CANNON DALE OWNERS ASSOCIATION @ Faiz,2026-12-11 15:52,Ranu Jain,Waiting for Stakeholders,272.8,C. >100 & <=500 hrs,Liberty
+LS-11453,LS,Service Request,"FYA: Assisted Living Alarm Id: 66027  Installation Id: 230 - Alert/Notification [no-reply] @ BCC",2026-12-12 05:16,BCC,In Progress,259.4,C. >100 & <=500 hrs,Liberty
+LH-114015,LH,Service Request,Apex Accacia @ 2 TOKEN NO GENERATED FOR SINGLE RECHARGE @ Pragya,2026-12-14 16:23,Rajendra Choudhary,In Progress,200.3,C. >100 & <=500 hrs,Liberty
+OM-54,OM,Service Request,NAMA @ UAT @ bhavana ,2026-12-14 16:58,Bhavana.Joshi,Waiting for Stakeholders,199.7,C. >100 & <=500 hrs,Liberty
+LH-114040,LH,Service Request,UPPCL @ Refund money @ Vijya,2026-12-14 23:04,Vijiya Kiran,Waiting for Stakeholders,193.6,C. >100 & <=500 hrs,Liberty
+LH-114069,LH,Service Request,Paschimanchal vidhyut Vitran Nigam Limited @ REGARDING EXTENSION OF SECURE I'D @ Lavneet,2026-12-15 13:33,Lavneet Suthar,Cancelled,179.1,C. >100 & <=500 hrs,Liberty
+LH-114091,LH,Incident,Assam Gas Company Limited @ Recharge Issue through Mobile App @,2026-12-15 17:53,Gourav Kanthed,Waiting for Stakeholders,174.8,C. >100 & <=500 hrs,NPD
+LH-114092,LH,Incident,Assam Gas Company Limited @ Issue in recharge @ Madhav,2026-12-15 17:55,Madhav Kankani,Waiting for Stakeholders,174.8,C. >100 & <=500 hrs,Liberty
+EWATCH-1240,EWATCH,[System] Service request,eWATCH @ sangamhouse: e-watch online system service renewal  @ Chitranshu,2026-12-16 10:31,Chitranshu Bansal,In Progress,158.2,C. >100 & <=500 hrs,Data Services
+LH-114159,LH,Service Request,Tata Steel Utilities and Infrastructure Services @ URGENT: Immediate Resolution Required - Remote Reconnection Failure | Meter SS21371578 @ madhav,2026-12-16 18:11,Prisha Kasat,Waiting for Stakeholders,150.5,C. >100 & <=500 hrs,Liberty
+LH-114173,LH,Service Request,Internal @ 257 Meter Sim Activation KCE Gurgaon @ Ashish,2026-12-17 10:12,Vijiya Kiran,Waiting for Stakeholders,134.5,C. >100 & <=500 hrs,Liberty
+LH-114182,LH,Service Request,Paschimanchal Vidyut Vitaran Nigam Limited @ user id expire plz check @ Ranu,2026-12-17 12:29,Ranu Jain,Cancelled,132.2,C. >100 & <=500 hrs,Liberty
+LS-11463,LS,Service Request,Site 284 - M Smith - Guardian Angel Demo Site - M,2026-12-17 16:34,John Lewis,Waiting for Acknowledgements,128.1,C. >100 & <=500 hrs,Liberty
+LS-11464,LS,Service Request,firmus energy @ Keypad switch issue @ rajyavardhan,2026-12-17 18:38,Madhav Kankani,In Progress,126.0,C. >100 & <=500 hrs,Liberty
+LH-114233,LH,Service Request, SOUTH COAST RAILWAY @ Request for New Site Creation - SOUTH COAST RAILWAY VIJAYAWADA STAFF QUARTERS @ Parag,2026-12-17 19:21,Parag.Sharma,Waiting for Stakeholders,125.3,C. >100 & <=500 hrs,Liberty
+LH-114261,LH,Service Request,Mandot Prime @ Request to activate the Sims @ Parg,2026-12-18 12:23,Parag.Sharma,Waiting for Stakeholders,108.3,C. >100 & <=500 hrs,Liberty
+LS-11470,LS,Service Request,Power NI @ Duplicate Power NI files - reoccurrence @ Sonia,2026-12-18 17:20,DevOps.Deployment,In Progress,103.3,C. >100 & <=500 hrs,Liberty
+LH-114298,LH,Service Request,Woodview @ Request for Replacement of Reliance SIM Cards with Airtel SIM Cards @ nitin,2026-12-18 18:31,Nitin Bisht,In Progress,102.2,C. >100 & <=500 hrs,Field Services
+LH-114337,LH,Service Request,Meter Add and Database Creation for Doon Square Dehradun @ Ankit,2026-12-19 15:56,Ankit Chaplot,Cancelled,80.7,B. >72 & <=100 hrs,Liberty
+LH-114357,LH,Service Request,EAST NATURAL GAS DISTRIBUTION @ Sim Activation process for EASTC AS NATURAL GAS DISTRIBUTION PVT. LTD. @ Vinkal,2026-12-20 13:27,Vinkal Dayaramani,In Progress,59.2,A. Within 72 hrs,Liberty
+LH-114373,LH,Service Request,AWHO @ Wrong Tariff at VIVEK VIHAR AWHO @ Rishipal,2026-12-20 22:19,Nitin Bisht,In Progress,50.4,A. Within 72 hrs,Field Services
+LS-11471,LS,Service Request,"FYA: Assisted Living Alarm Id: 66602  Installation Id: 10 - Alert/Notification [no-reply] @ BCC",2026-12-21 08:31,John Lewis,In Progress,40.2,A. Within 72 hrs,Liberty
+LH-114386,LH,Service Request,Devika Gold Homz Pvt Ltd@Technical Fault with meter no. LIY48473 @ Rishipal,2026-12-21 10:33,Rishipal,In Progress,38.1,A. Within 72 hrs,Field Services
+EWATCH-1247,EWATCH,[System] Service request,My eWatch Online @ Request to Check and Resolve Daily Report Mismatch – My eWatch Online @ Ranu,2026-12-21 10:55,Chitranshu Bansal,In Progress,37.8,A. Within 72 hrs,Data Services
+LH-114409,LH,Service Request,The Hermitage, Sec-103,Gurgaon @ Complaint Regarding Unusual Electricity Balance Deduction – Villa A12 @  Nitin,2026-12-21 12:58,Nitin Bisht,In Progress,35.7,A. Within 72 hrs,Field Services
+LH-114443,LH,Service Request,WESTERN RAILWAY @ Meter Recharge issue @ Varsha,2026-12-21 16:42,Varsha Tandel,In Progress,32.0,A. Within 72 hrs,Field Services
+LH-114446,LH,Service Request,VIVEK VIHAR AWHO @ Service Request number LH-114373//  Re: Wrong Tariff at VIVEK VIHAR AWHO @ Nitin,2026-12-21 17:30,Nitin Bisht,In Progress,31.2,A. Within 72 hrs,Field Services
+EWATCH-1248,EWATCH,[System] Service request,Request for tariff creation @ Chitranshu,2026-12-21 17:42,Chitranshu Bansal,In Progress,31.0,A. Within 72 hrs,Data Services
+LH-114463,LH,Service Request,PayU @ URGENT- FIRST LEVEL PAYU CHARGEBACK NOTIFICATION - TOTAL CASES [ 5 ] [21-Dec-2026 9:22 PM] @ Vinkal,2026-12-21 21:33,Vinkal Dayaramani,In Progress,27.1,A. Within 72 hrs,Liberty
+LH-114472,LH,Service Request,Mlinda Sustainable @ Request to Enable Meter Access for All Installer IDs Across Multiple Liberty 2.0 Portals@ Ashish,2026-12-22 10:17,Pragya Dak,In Progress,14.4,A. Within 72 hrs,Liberty
+LH-114477,LH,Service Request,"Vardhaman Projects, Haridwar @ Meters are hang. @ ankush",2026-12-22 11:15,Nitin Bisht,In Progress,13.4,A. Within 72 hrs,Field Services
+LH-114479,LH,Service Request,Charms India @ Meter Triping Issue @ nitin ,2026-12-22 11:30,Nitin Bisht,In Progress,13.2,A. Within 72 hrs,Field Services
+LH-114480,LH,Incident,UPPCL @ Re: @ prisha,2026-12-22 11:37,Prisha Kasat,In Progress,13.1,A. Within 72 hrs,Liberty
+EWATCH-1249,EWATCH,[System] Service request,GODREJ AGROVET LTD @ Request for Bihar Tariff  – My eWatch Online @ chitranshu ,2026-12-22 12:27,Chitranshu Bansal,In Progress,12.2,A. Within 72 hrs,Data Services
+LH-114496,LH,Service Request,Internal @ Require ASSET and KEY File @ Vinkal,2026-12-22 13:44,Vinkal Dayaramani,In Progress,10.9,A. Within 72 hrs,Liberty
+LH-114505,LH,Service Request,MESVDS Jaipur @ Request to provide rights for generate reset vend code @ Pragya,2026-12-22 14:42,Pragya Dak,Cancelled,10.0,A. Within 72 hrs,Liberty
+LH-114507,LH,Service Request,PANCHSHEEL SQUARE@ METER UPDATION AT PANCHSHEEL SQUARE @ Ashish,2026-12-22 15:01,Lavneet Suthar,Waiting for Customer,9.7,A. Within 72 hrs,Liberty
+LH-114514,LH,Incident,"MES Deolali Nashik @ Regarding to move meter at User Id: 0300000001 @ Rajyavardhan ",2026-12-22 16:15,Parag.Sharma,Waiting for Customer,8.4,A. Within 72 hrs,Liberty
+LH-114517,LH,Service Request,"Viswamohini Appartment,Varanasi @ Fw: Change of email Address request in Society @ Prisha",2026-12-22 16:58,Prisha Kasat,Waiting for Customer,7.7,A. Within 72 hrs,Liberty
+LH-114524,LH,Service Request,OM ASSOCIATES @ Request for new site creatation of OM ASSOCIATES @ Faiz,2026-12-22 17:41,Pragya Dak,In Progress,7.0,A. Within 72 hrs,Liberty
+LS-11474,LS,Service Request,"Site ID 197 @ FYA: Assisted Living Alarm Id: 66702  Installation Id: 197 - Alert/Notification [no-reply] @ BCC",2026-12-22 18:57,BCC,In Progress,5.7,A. Within 72 hrs,Liberty
+LH-114533,LH,Incident,Non refund of money deducted in two transaction whose details are below @ Lavneet,2026-12-22 19:17,Lavneet Suthar,In Progress,5.4,A. Within 72 hrs,Liberty
+LH-114537,LH,Service Request,NRC BUSINESS PARK INDORE @ Request to enable FTA management feature in Sahaj Liberty mobile app @ Parag,2026-12-22 20:05,Parag.Sharma,In Progress,4.6,A. Within 72 hrs,Liberty
+LH-114539,LH,Incident,Request for Refund – Successful Payment but Token Not Generated (Meter No. X0438881) @ Vinkal,2026-12-22 20:48,Vinkal Dayaramani,In Progress,3.9,A. Within 72 hrs,Liberty
+LH-114540,LH,Service Request,PayU @ URGENT- FIRST LEVEL PAYU CHARGEBACK NOTIFICATION - TOTAL CASES [ 5 ] [22-Dec-2026 9:22 PM] @ Parag,2026-12-22 21:26,Parag.Sharma,In Progress,3.2,A. Within 72 hrs,Liberty
